@@ -4,15 +4,15 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="探索世界各地的胶卷品牌，比较感光度、胶片规格与冲洗工艺。一个使用真实包装档案的交互式胶卷图鉴。">
   <meta name="theme-color" content="#f5efdf"><title>Film Atlas · 世界胶卷图鉴</title>
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=proof1">
-  <script src="vendor/d3.min.js" defer></script><script src="app.js?v=proof1" defer></script>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=edge1">
+  <script src="vendor/d3.min.js" defer></script><script src="app.js?v=edge1" defer></script>
   <link rel="alternate" hreflang="zh-CN" href="./"><link rel="alternate" hreflang="en" href="en.html">
 </head>
 <body>
   <header class="site-header">
     <a href="#" class="wordmark" aria-label="Film Atlas 首页"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="2"/><path d="M9 5v22M23 5v22M3 12h6m-6 8h6m14-8h6m-6 8h6"/></svg><h1>FILM ATLAS<span class="wordmark-cn">世界胶卷图鉴</span></h1></a>
     <nav aria-label="页面导航"><a href="#world">选品牌</a><a href="#insights">挑规格</a><a href="#collection">看胶卷</a><a href="#prices">比价格</a></nav>
-    <div class="header-tools"><button id="edition" class="text-button" type="button">原版</button><button class="text-button about-trigger">关于数据</button>
+    <div class="header-tools"><button class="text-button about-trigger">关于数据</button>
       <div class="language" role="group" aria-label="Language / 语言"><a data-lang="zh" href="./" lang="zh-CN" hreflang="zh-CN" aria-current="page">中文</a><a data-lang="en" href="en.html" lang="en" hreflang="en">EN</a></div>
     </div>
   </header>
@@ -28,16 +28,19 @@
     </section>
     <div class="selection-line"><div id="active-filters" class="active-filters"><span class="muted">点击树图选择起源地，再选品牌</span></div><span id="result-count" aria-live="polite">正在整理档案…</span></div>
     <section id="world" class="world-section">
+      <div class="film-rail rail-top"><i></i><span class="edge-title"><b>01</b> <em aria-hidden="true">▸</em> BRAND ORIGINS</span><i></i><i class="edge-ticks" aria-hidden="true"></i><i></i></div>
       <div class="map-panel">
-        <div class="section-top"><div><p class="eyebrow frame-label"><span>01</span><i aria-hidden="true"> / </i>BRAND ORIGINS</p><h2 id="tree-title">从哪里开始选胶卷？</h2></div><button id="tree-back" class="outline-button" hidden>返回总览</button><span id="tree-hint">选择起源地，展开品牌</span></div>
+        <div class="section-top"><div><h2 id="tree-title">从哪里开始选胶卷？</h2></div><button id="tree-back" class="outline-button" hidden>返回总览</button><span id="tree-hint">选择起源地，展开品牌</span></div>
         <div id="tree" role="group" aria-label="按起源地和品牌分组的矩形树图"></div>
         <div class="map-footer"><span id="tree-key">矩形面积代表收录条目数</span><span id="tree-caption">按品牌历史起源地分组</span></div>
       </div>
       <aside class="origin-panel"><div class="origin-heading"><p class="eyebrow">INDEX</p><h3 id="origin-title">起源地索引</h3><p id="origin-subtitle">查看收录品牌的历史起源地</p></div><div id="country-list"></div><button id="unknown-country" class="unknown-country"></button><p class="origin-footnote">品牌的历史起源地与胶卷的生产地可能不同。</p></aside>
+      <div class="film-rail rail-bottom" aria-hidden="true"><i></i><span>FILM ATLAS</span><i></i><span>01A ◂</span><i></i></div>
     </section>
     <section id="insights" aria-labelledby="finder-title">
+      <div class="film-rail rail-top"><i></i><span class="edge-title"><b>02</b> <em aria-hidden="true">▸</em> FILM FINDER</span><i></i><i class="edge-ticks" aria-hidden="true"></i><i></i></div>
       <div class="finder-heading">
-        <div><p class="eyebrow frame-label"><span>02</span><i aria-hidden="true"> / </i>FILM FINDER</p><h2 id="finder-title">挑选胶片</h2></div>
+        <div><h2 id="finder-title">挑选胶片</h2></div>
         <div class="format-tabs" role="group" aria-label="选择画幅">
           <button data-format="">全部<small></small></button>
           <button data-format="135">135<small></small></button>
@@ -74,14 +77,18 @@
         </aside>
       </div>
       <div class="sr-only" id="spec-status" role="status"></div>
+      <div class="film-rail rail-bottom" aria-hidden="true"><i></i><span>FILM ATLAS</span><i></i><span>02A ◂</span><i></i></div>
     </section>
     <section id="collection" class="collection-section">
-      <div class="collection-head"><div><p class="eyebrow frame-label"><span>03</span><i aria-hidden="true"> / </i>FILM COLLECTION</p><h2>查看候选胶片</h2><p id="collection-summary">每一种包装，都是一份真实的胶片档案。</p></div><div class="collection-controls"><label class="priced-label mark-filter"><input type="checkbox" id="marked-only"><span id="mark-total" aria-live="polite"></span></label><label class="priced-label"><input type="checkbox" id="priced-only"> 只看有价格</label><button id="export-data" class="outline-button">导出当前数据</button><label class="sort-field"><span class="sr-only">排序方式</span><select id="sort"><option value="curated">推荐浏览</option><option value="brand">品牌 A–Z</option><option value="iso">ISO 从低到高</option><option value="name">产品名称 A–Z</option></select></label></div></div>
+      <div class="film-rail rail-top"><i></i><span class="edge-title"><b>03</b> <em aria-hidden="true">▸</em> FILM COLLECTION</span><i></i><i class="edge-ticks" aria-hidden="true"></i><i></i></div>
+      <div class="collection-head"><div><h2>查看候选胶片</h2><p id="collection-summary">每一种包装，都是一份真实的胶片档案。</p></div><div class="collection-controls"><label class="priced-label mark-filter"><input type="checkbox" id="marked-only"><span id="mark-total" aria-live="polite"></span></label><label class="priced-label"><input type="checkbox" id="priced-only"> 只看有价格</label><button id="export-data" class="outline-button">导出当前数据</button><label class="sort-field"><span class="sr-only">排序方式</span><select id="sort"><option value="curated">推荐浏览</option><option value="brand">品牌 A–Z</option><option value="iso">ISO 从低到高</option><option value="name">产品名称 A–Z</option></select></label></div></div>
       <div id="film-grid" class="film-grid"></div><div class="load-more-wrap"><button id="load-more" class="outline-button">继续翻阅</button><p id="page-count"></p></div>
+      <div class="film-rail rail-bottom" aria-hidden="true"><i></i><span>FILM ATLAS</span><i></i><span>03A ◂</span><i></i></div>
     </section>
     <section id="prices" aria-labelledby="price-title">
+      <div class="film-rail rail-top"><i></i><span class="edge-title"><b>04</b> <em aria-hidden="true">▸</em> PRICE COMPARISON</span><i></i><i class="edge-ticks" aria-hidden="true"></i><i></i></div>
       <div class="price-head">
-        <div><p class="eyebrow frame-label"><span>04</span><i aria-hidden="true"> / </i>PRICE COMPARISON</p><h2 id="price-title">对比胶片价格</h2></div>
+        <div><h2 id="price-title">对比胶片价格</h2></div>
         <div class="price-pickers">
           <label>地区<select id="market" aria-label="报价市场"></select></label>
           <label>画幅<select id="price-format" aria-label="比价画幅"></select></label>
@@ -121,6 +128,7 @@
       <div class="no-price" hidden><p>所选胶片暂无价格记录。</p><button id="show-all-prices" class="outline-button">清除筛选，查看全部报价</button></div>
       <details id="missing-prices" hidden><summary></summary><p></p></details>
       <div class="price-foot"><p class="source-note" id="price-note"></p><button class="outline-button" id="export-quotes">导出价格 CSV</button></div>
+      <div class="film-rail rail-bottom" aria-hidden="true"><i></i><span>FILM ATLAS</span><i></i><span>04A ◂</span><i></i></div>
     </section>
     <footer><div><span class="footer-logo">FILM ATLAS</span><p>让每一种胶卷，都有被看见的机会。</p></div><div><p>扫描来自 Film Packaging Archive 及贡献者</p><p>页片资料来自 Analogue Wonderland 和 Glazer’s Camera</p><p>历史与现有产品混合收录，不代表当前在售清单。</p><button class="text-button about-trigger">数据来源与整理方式</button></div><span class="edition">AN INDEPENDENT FILM INDEX<br>选购版 · 2026</span></footer>
   </main>

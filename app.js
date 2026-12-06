@@ -15,7 +15,7 @@ function restoreLanguageState(){
     if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
     const filters={...state,search:$('#search').value.trim(),format:fmtOrder.indexOf(state.format)};
     try{sessionStorage.setItem(transferKey,JSON.stringify({
-      time:Date.now(),target:link.dataset.lang,marked:[...marked],classic,filters,quote,linkedMarket,chosenId,expandedISO,sort:$('#price-sort').value
+      time:Date.now(),target:link.dataset.lang,marked:[...marked],filters,quote,linkedMarket,chosenId,expandedISO,sort:$('#price-sort').value
     }))}catch{}
   });
   try{
@@ -23,7 +23,6 @@ function restoreLanguageState(){
     sessionStorage.removeItem(transferKey);
     if(!saved || Date.now()-saved.time>30000 || saved.target!==(en?'en':'zh'))return;
     if(Array.isArray(saved.marked))marked=new Set(saved.marked);
-    if(typeof saved.classic==='boolean')classic=saved.classic;
     Object.assign(state,saved.filters,{format:fmtOrder[saved.filters.format]||''});
     Object.assign(quote,saved.quote);
     if(saved.linkedMarket && Object.hasOwn(marketName,saved.linkedMarket)){
@@ -125,7 +124,7 @@ function initControls(){
     if(!state.country && !state.brand){clearFilters();return}
     state.country='';state.brand='';state.limit=24;render();
   };
-  initEdition();
+  initFormatIcons();
   $('#marked-only').onchange=e=>{state.markedOnly=e.target.checked;state.limit=24;render()};
   $('#priced-only').onchange=e=>{state.priced=e.target.checked;state.limit=24;render()};
   initPrices();
@@ -519,32 +518,19 @@ function sortFilms(input){const a=[...input];if(state.sort==='brand')return a.so
   return ordered;}
 
 // Marks belong to this visit and travel with the filters when changing language.
-let marked=new Set(),classic=false;
-const editionKey='film-atlas.classic';
+let marked=new Set();
 const formatIcons={
   '135':'<rect x="2" y="6" width="32" height="21" rx="1.5"/><path d="M3 11h30M3 22h30"/><path stroke-width="2.3" stroke-dasharray="2.6 2.5" d="M4 8.5h28M4 24.5h28"/>',
   '120':'<rect x="6" y="4" width="24" height="25" rx="1"/><path d="M7 7h22M7 26h22"/>',
   '4×5':'<path d="M9 6h11a1.6 1.6 0 0 0 3.2 0H27v22H9z"/>',
   '8×10':'<path d="M6 2h14a1.7 1.7 0 0 0 3.4 0h1a1.7 1.7 0 0 0 3.4 0H30v30H6z"/>'
 };
-function initEdition(){
-  try{classic=localStorage.getItem(editionKey)==='1'}catch{}
+function initFormatIcons(){
   for(const b of document.querySelectorAll('.format-tabs button[data-format]')){
     const fmt=b.dataset.format;
     if(!fmt)continue;
     b.insertAdjacentHTML('afterbegin','<svg class="format-symbol" aria-hidden="true" viewBox="0 0 36 34" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">'+formatIcons[fmt]+'</svg>');
   }
-  $('#edition').onclick=()=>{
-    classic=!classic;
-    try{localStorage.setItem(editionKey,classic?'1':'0')}catch{}
-    if(classic)state.markedOnly=false;
-    syncEdition();render();
-  };
-}
-function syncEdition(){
-  document.body.classList.toggle('proof-edition',!classic);
-  $('#edition').textContent=classic?t('胶片版','Film view'):t('原版','Classic');
-  $('#edition').title=classic?t('切换到胶片版','Switch to film view'):t('切换到原版界面','Switch to classic view');
 }
 function syncMarks(){
   $('#marked-only').checked=state.markedOnly;
@@ -585,12 +571,9 @@ function renderCollection(){
   syncMarks();
   const ordered=rankFilms(filtered);
   const page=ordered.slice(0,state.limit);
-  $('#collection-summary').textContent=en ? (specText(state)?specText(state)+' · ':'')+`${entriesText(filtered.length)} · ${brandsText(new Set(filtered.map(f=>f.brand)).size)}`+(classic?' · Select a box for details':' · Tap a box to mark it or a name for details') : (specText(state)?specText(state)+' · ':'')+`${filtered.length} 个产品规格条目 · ${new Set(filtered.map(f=>f.brand)).size} 个品牌`+(classic?' · 点击包装查看档案':' · 点包装圈选，点型号查看档案');
+  $('#collection-summary').textContent=en ? (specText(state)?specText(state)+' · ':'')+`${entriesText(filtered.length)} · ${brandsText(new Set(filtered.map(f=>f.brand)).size)}`+' · Tap a box to mark it or a name for details' : (specText(state)?specText(state)+' · ':'')+`${filtered.length} 个产品规格条目 · ${new Set(filtered.map(f=>f.brand)).size} 个品牌`+' · 点包装圈选，点型号查看档案';
   const grid = $('#film-grid');
-  if(grid.dataset.edition!==String(classic)){
-    grid.replaceChildren();grid.dataset.edition=String(classic);
-    if(!classic&&!grid.style.getPropertyValue('--pencil'))grid.style.setProperty('--pencil',pencilStroke());
-  }
+  if(!grid.style.getPropertyValue('--pencil'))grid.style.setProperty('--pencil',pencilStroke());
   const previous = new Map(Array.from(grid.querySelectorAll('[data-film]'), card =>
     [card.dataset.film, card.getBoundingClientRect()]));
   grid.querySelector('.empty-results')?.remove();
@@ -601,21 +584,19 @@ function renderCollection(){
       const view=t('查看 ','View ')+name;
       const image=`<div class="card-meta"><span>${esc(f.format)}</span><span>${esc(f.countryCode==='UN'?t('起源地待考','Unresolved'):f.countryCode)}</span></div><img loading="lazy" decoding="async" alt="${esc(f.brand)} ${esc(f.name)} ${t("包装","packaging")}"><span class="scan-fallback" hidden>${esc(f.brand)}<br>${esc(f.name)}</span>`;
       const caption=`<p class="card-brand">${esc(f.brand)}</p><h3 class="card-title">${esc(f.name)}</h3><div class="card-bottom"><span class="card-process"><i class="process-dot" style="background:${colors[processGroup(f.process)]}"></i>${esc(f.process==='BW'?t('黑白冲洗','Black & white'):f.process)}</span><span class="card-iso">${f.iso!=null?'ISO '+esc(f.isoLabel):t('ISO 未记录','ISO unknown')}</span></div>${priceIndex.has(f.id)?'<span class="has-price">'+priceBadge(f)+'</span>':''}`;
-      template.innerHTML=classic
-        ? `<button class="film-card" data-film="${f.id}" aria-label="${view}"><div class="scan-frame">${image}</div><div class="card-body">${caption}</div></button>`
-        : `<article class="film-card" data-film="${f.id}">
+      template.innerHTML=`<article class="film-card" data-film="${f.id}">
           <div class="film-edge" aria-hidden="true">${'<i></i>'.repeat(8)}</div>
           <button class="scan-frame" aria-pressed="${marked.has(f.id)}" aria-label="${t('圈选 ','Mark ')}${name}">${image}</button>
           <button class="card-body" aria-label="${view}"><span class="frame-id" aria-hidden="true"></span>${caption}</button>
         </article>`;
       const card=template.content.firstElementChild;
-      if(!classic)card.querySelector('.scan-frame').onclick=e=>markFrame(f,e.currentTarget);
-      (classic?card:card.querySelector('.card-body')).onclick=()=>openFilm(f);
+      card.querySelector('.scan-frame').onclick=e=>markFrame(f,e.currentTarget);
+      card.querySelector('.card-body').onclick=()=>openFilm(f);
       setPack(card.querySelector('img'),f);attachImageFallbacks(card);
       return card;
     })
   );
-  if(!classic)cards.select('.frame-id').text((f,i)=>String(i+1).padStart(2,'0')+' ▸');
+  cards.select('.frame-id').text((f,i)=>String(i+1).padStart(2,'0')+' ▸');
   const positions = cards.nodes().map(card => [card, card.getBoundingClientRect()]);
   for (const [card, current] of positions) {
     if (current.top > window.innerHeight || current.bottom < 0) continue;
@@ -1008,7 +989,7 @@ function renderPrices(){
     }
   }
   priceIndex=d3.group(prices.offers.map(o=>({...o,per:o.cents/o.qty})),o=>o.film);
-  initControls();restoreLanguageState();applyComparisonLink();syncEdition();render();document.body.dataset.ready='true';
+  initControls();restoreLanguageState();applyComparisonLink();render();document.body.dataset.ready='true';
   if(!manualMarket)detectRegion();else switchingLanguage=false;
   if(['#world','#insights','#collection','#prices'].includes(location.hash)){
     requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'}));
