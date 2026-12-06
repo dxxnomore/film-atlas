@@ -4,8 +4,8 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="探索世界各地的胶卷品牌，比较感光度、胶片规格与冲洗工艺。一个使用真实包装档案的交互式胶卷图鉴。">
   <meta name="theme-color" content="#f5efdf"><title>Film Atlas · 世界胶卷图鉴</title>
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=bi2">
-  <script src="vendor/d3.min.js" defer></script><script src="app.js?v=bi2" defer></script>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=cn400">
+  <script src="vendor/d3.min.js" defer></script><script src="app.js?v=cn400" defer></script>
   <link rel="alternate" hreflang="zh-CN" href="./"><link rel="alternate" hreflang="en" href="en.html">
 </head>
 <body>
@@ -103,7 +103,7 @@
       </div>
       </details>
       <div id="price-tools">
-        <div class="summary-row"><span id="market-hint"></span><span id="price-summary" aria-live="polite"></span></div>
+        <div class="summary-row"><span id="market-hint"></span><span id="price-summary" aria-live="polite"></span><button type="button" id="show-overseas" hidden></button></div>
         <div class="price-pickers">
           <label class="local-label"><input id="local-only" type="checkbox">仅本地</label>
           <select id="price-modes" aria-label="报价类型"></select>

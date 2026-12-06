@@ -45,5 +45,15 @@ function testEnv(fetch, offline=false) {
     const hasPrice=f=>prices.offers.some(o=>o.film===f.id&&o.currency==='USD'&&viaService.current(o));
     assert(films.filter(f=>f.brand==='ILFORD'&&f.format===format&&hasPrice(f)).length>=n);
   }
+  const kodak=films.filter(f=>f.countryCode==='US'&&f.brand==='Kodak'&&f.iso===400&&f.isoMax===400);
+  const china=f=>prices.offers.filter(o=>o.film===f.id&&o.currency==='CNY'&&viaService.current(o));
+  const local135=kodak.filter(f=>f.format==='135'&&china(f).length);
+  for(const [name,process] of [['Portra 400','C-41'],['UltraMax','C-41'],['Tri-X 400','BW'],['T-MAX 400','BW']]){
+    assert(local135.some(f=>f.name===name&&f.process===process),name);
+  }
+  assert(local135.flatMap(china).every(o=>o.exposures===36&&o.unit==='roll'));
+  assert(local135.flatMap(china).length>=10);
+  assert(kodak.filter(f=>f.format==='120'&&china(f).length).length>=2);
+  console.log('Kodak ISO 400 China',local135.map(f=>[f.name,china(f).length]));
   console.log('Five IP markets, secondary lookup, manual override, offline fallback and ILFORD coverage passed.');
 })().catch(e=>{console.error(e);process.exitCode=1});
