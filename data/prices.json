@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-06",
+  "checked": "2026-12-07",
   "shops": {
     "FPP": "Film Photography Project",
     "Reformed": "Reformed Film Lab",
@@ -17246,6 +17246,45 @@
       "url": "https://tao.hooos.com/search?w=PORTRA",
       "checked": "2026-12-06",
       "note": "虎窝淘收录的淘宝页面标价，实际价格与库存以店铺结算页为准。"
+    },
+    {
+      "film": "eb52e3dec942",
+      "store": "CN02",
+      "currency": "CNY",
+      "qty": 1,
+      "cents": 7200,
+      "unit": "roll",
+      "status": "listed",
+      "url": "https://www.taouq.com/id-D3X50BAoTDt5Qmd9rDoIQq5Fjtn-yz622os6JMvpZ79TV/",
+      "checked": "2026-12-07",
+      "note": "淘优券收录的淘宝优惠价，实际价格与库存以店铺结算页为准。",
+      "exposures": 36
+    },
+    {
+      "film": "e76535e9b253",
+      "store": "CN06",
+      "currency": "CNY",
+      "qty": 1,
+      "cents": 12700,
+      "unit": "roll",
+      "status": "listed",
+      "url": "https://tao.hooos.com/goods_kYdNM4nsYtaY4zAod2tGg2UPtJ-rkOPPMu2Za04AxbUJ.html",
+      "checked": "2026-12-07",
+      "note": "虎窝淘收录的淘宝优惠价，实际价格与库存以店铺结算页为准。店铺注明五卷装拆售，标价为单卷价。",
+      "exposures": 36
+    },
+    {
+      "film": "cbdea66ef0a4",
+      "store": "CN01",
+      "currency": "CNY",
+      "qty": 1,
+      "cents": 9200,
+      "unit": "roll",
+      "status": "listed",
+      "url": "https://tao.hooos.com/goods_j3Y2wrZi0tJgg9BpmVUBJ9CJte-YA3ppxSd8n5j7G4cW.html",
+      "checked": "2026-12-07",
+      "note": "虎窝淘收录的淘宝优惠价，实际价格与库存以店铺结算页为准。",
+      "exposures": 36
     }
   ],
   "fx": {

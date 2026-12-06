@@ -6,7 +6,7 @@ const plural=(n,singular,plural=singular+'s')=>n+' '+(n===1?singular:plural);
 const entriesText=n=>en?plural(n,'entry','entries'):n+' 条';
 const brandsText=n=>en?plural(n,'brand'):n+' 个品牌';
 let switchingLanguage=false;
-// Pass filters to the other edition in this tab only. Shared URLs open a clean catalogue.
+// Pass filters to the other edition in this tab only.
 const transferKey='film-atlas.language-switch.v1';
 function restoreLanguageState(){
   document.querySelector('.language [aria-current]').onclick=e=>e.preventDefault();
@@ -15,7 +15,7 @@ function restoreLanguageState(){
     if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
     const filters={...state,search:$('#search').value.trim(),format:fmtOrder.indexOf(state.format)};
     try{sessionStorage.setItem(transferKey,JSON.stringify({
-      time:Date.now(),target:link.dataset.lang,filters,quote,chosenId,expandedISO,sort:$('#price-sort').value
+      time:Date.now(),target:link.dataset.lang,filters,quote,linkedMarket,chosenId,expandedISO,sort:$('#price-sort').value
     }))}catch{}
   });
   try{
@@ -24,6 +24,10 @@ function restoreLanguageState(){
     if(!saved || Date.now()-saved.time>30000 || saved.target!==(en?'en':'zh'))return;
     Object.assign(state,saved.filters,{format:fmtOrder[saved.filters.format]||''});
     Object.assign(quote,saved.quote);
+    if(saved.linkedMarket && Object.hasOwn(marketName,saved.linkedMarket)){
+      linkedMarket=manualMarket=quote.market=saved.linkedMarket;
+      marketHint=t('链接指定地区','Linked market');
+    }
     chosenId=saved.chosenId;
     expandedISO=saved.expandedISO;
     $('#search').value=state.search;
@@ -104,7 +108,7 @@ function initControls(){
   const brands=[...new Set(films.map(f=>f.brand))].sort((a,b)=>a.localeCompare(b));
   $('#brand-filter').innerHTML='<option value="">'+t('全部品牌','All brands')+'</option>'+brands.map(b=>`<option value="${esc(b)}">${esc(b)}</option>`).join('');
   $('#format-filter').onchange=e=>selectFormat(e.target.value);
-  document.querySelectorAll('[data-format]').forEach(b=>b.onclick=()=>selectFormat(b.dataset.format));
+  document.querySelectorAll('.format-tabs button[data-format]').forEach(b=>b.onclick=()=>selectFormat(b.dataset.format));
   $('#process-filter').innerHTML='<option value="">'+t('全部工艺','All processes')+'</option>'+groups.map(p=>`<option value="${p}">${processNames[p]}</option>`).join('');
   for(const [sel,key] of [['#brand-filter','brand'],['#process-filter','process'],['#sort','sort']])$(sel).addEventListener('change',e=>{state[key]=e.target.value;
     if(key==='brand' && state.country && state.brand && !films.some(f=>f.brand===state.brand && f.countryCode===state.country)) state.country='';
@@ -434,7 +438,7 @@ function renderBubbles(){
   for(const fmt of specials)extra.add(new Option(fmt+' · '+(counts.get(fmt)||0),fmt));
   extra.value=specials.includes(state.format)?state.format:'';
   extra.classList.toggle('active',!!extra.value);
-  document.querySelectorAll('[data-format]').forEach(b=>{
+  document.querySelectorAll('.format-tabs button[data-format]').forEach(b=>{
     const fmt=b.dataset.format;
     b.setAttribute('aria-pressed',String(fmt===state.format));
     const total=fmt?counts.get(fmt)||0:available.length;
@@ -641,8 +645,22 @@ async function detectRegion(){
   }
   fallback();
 }
+let linkedMarket='';
+// A comparison link may select a market for this view without changing the saved preference.
+function applyComparisonLink(){
+  if(switchingLanguage)return;
+  const params=new URLSearchParams(location.search);
+  const brand=params.get('brand'),iso=params.get('iso'),format=params.get('format'),market=params.get('market');
+  const match=films.find(f=>f.brand===brand&&(!iso||isoKey(f)===iso)&&(!format||f.format===format));
+  if(!match)return;
+  Object.assign(state,{brand,country:match.countryCode,iso:iso||'',format:format||''});
+  if(Object.hasOwn(marketName,market)){
+    linkedMarket=manualMarket=quote.market=market;
+    marketHint=t('链接指定地区','Linked market');
+  }
+}
 function chooseMarket(value){
-  manualMarket=value;++regionRequest;
+  linkedMarket='';manualMarket=value;++regionRequest;
   try{if(value)localStorage.setItem(prefKey,value);else localStorage.removeItem(prefKey)}catch{}
   if(value)useRegion(value,t('手动选择','Manual'));else detectRegion();
 }
@@ -718,6 +736,7 @@ function initPrices(){
   $('#price-sort').onchange=()=>{chosenId='';renderPrices()};
   $('#price-format').onchange=e=>{quote.format=e.target.value;quote.mode='current';quote.pack=0;quote.basis='unit';chosenId='';tbId='';$('#tb-form').reset();$('#tb-feedback').textContent='';renderPrices()};
   $('#market').onchange=e=>chooseMarket(e.target.value);
+  $('#show-overseas').onclick=()=>{quote.local=false;renderPrices();$('#local-only').focus({preventScroll:true})};
   $('#local-only').onchange=e=>{quote.local=e.target.checked;renderPrices()};
   $('#pack').onchange=e=>{quote.pack=Number(e.target.value);renderPrices()};
   $('#price-basis').onclick=e=>{if(e.target.tagName==='BUTTON'){quote.basis=e.target.value;renderPrices()}};
@@ -759,7 +778,7 @@ function renderPrices(){
   $('#price-shortcut').textContent=en ? stocks.length?'Compare prices ('+stocks.length+')':'Price coverage' : stocks.length?'查看 '+stocks.length+' 款胶片的价格':'查看报价范围';
   $('#export-quotes').textContent=t('导出各地报价 · ','Export prices · ')+entriesText(count);
   $('.price-foot').hidden=!stocks.length;
-  $('#price-note').textContent=en ? `Prices checked ${prices.checked}. Shipping and taxes may apply. `+(cn?'Taobao prices come from public indexes or personal entries. Check the price at checkout. ':'')+`Hollow dots show overseas prices converted at ECB rates for ${prices.fx.date}.` : prices.checked+' 整理，运税另计。'+(cn?'淘宝价格来自第三方公开收录或个人录入，实际价格以结算页为准。':'')+'缺少本地报价时，空心点按 '+prices.fx.date+' 欧洲央行汇率折算。';
+  $('#price-note').textContent=en ? `Last price update ${prices.checked}. Shipping and taxes may apply. `+(cn?'Taobao prices come from public indexes or personal entries. Check the price at checkout. ':'')+`Hollow dots show overseas prices converted at ECB rates for ${prices.fx.date}.` : prices.checked+' 最近更新，运税另计。'+(cn?'淘宝价格来自第三方公开收录或个人录入，实际价格以结算页为准。':'')+'缺少本地报价时，空心点按 '+prices.fx.date+' 欧洲央行汇率折算。';
   options('#price-format',fmts,k=>k,format);
   options('#market',['',...Object.keys(marketName)],k=>k?marketName[k]:manualMarket?t('自动识别地区','Detect market'):t('自动 · ','Auto · ')+marketName[market],manualMarket);
   $('#market-hint').textContent=marketHint;
@@ -791,22 +810,31 @@ function renderPrices(){
   const score=o=>o.official?0:o.store==='BH'?1:o.currency==='USD'?2:o.store==='TB'?4:3;
   const order=(a,b)=>Number(!!a.tier)-Number(!!b.tier)||score(a)-score(b)||a.qty-b.qty||val(a)-val(b);
   const rows=[],missing=[];
-  let localCount=0;
+  let localCount=0,hiddenRefs=0;
   for(const f of items){
     const matches=pool.get(f.id)||[],local=matches.filter(o=>!isRef(o));
     if(!matches.length){missing.push(f);continue}
     if(local.length)localCount++;
-    else if(quote.local||quote.mode!=='current')continue;
+    else if(quote.mode!=='current'){missing.push(f);continue}
+    else if(quote.local){hiddenRefs++;continue}
     const points=local.length?local.sort(order):[matches.slice().sort(order)[0]];
     rows.push({f,points,rep:points[0],min:val(points[0]),foreign:!local.length});
   }
   rows.sort((a,b)=>Number(a.foreign)-Number(b.foreign)||($('#price-sort').value==='low'?a.min-b.min:0)||label(a.f).localeCompare(label(b.f)));
   const offers=rows.flatMap(row=>row.points),refs=rows.length-localCount;
   const country=marketName[market].split(' ')[0];
-  $('#price-summary').textContent=en ? items.length?`${format} · ${plural(items.length,'match','matches')} · ${localCount} local`+(refs?' · '+refs+' overseas':'')+` · ${priceModes[quote.mode]} (${offers.length})`:'' : items.length?format+' 筛出 '+items.length+' 款 · '+country+'本地 '+localCount+' 款'+(refs?' · 境外参考 '+refs+' 款':'')+' · 共 '+offers.length+' 条'+priceModes[quote.mode]:'';
+  const localOffers=offers.length-refs;
+  const summary=en
+    ? [format,plural(items.length,'match','matches'),country+' · '+plural(localCount,'local film')+' / '+plural(localOffers,'listing')]
+    : [format,'筛出 '+items.length+' 款',country+'本地 '+localCount+' 款 / '+localOffers+' 条报价'];
+  if(refs)summary.push(en?refs+' overseas': '境外参考 '+refs+' 款');
+  $('#price-summary').textContent=items.length?summary.join(' · '):'';
+  const reveal=$('#show-overseas');
+  reveal.hidden=!hiddenRefs;
+  reveal.textContent=en?'Show '+plural(hiddenRefs,'overseas film'):'显示另外 '+hiddenRefs+' 款境外参考';
   $('#missing-prices').hidden=!missing.length;
   $('#missing-prices summary').textContent=en ? 'No matching price ('+missing.length+')' : missing.length+' 款暂无匹配报价';
-  $('#missing-prices p').textContent=missing.map(label).join('、');
+  $('#missing-prices p').textContent=missing.map(label).join(t('、',', '));
   $('.price-layout').hidden=!offers.length;
   $('.no-price').hidden=!!offers.length;
   $('#show-all-prices').hidden=!!group.length;
@@ -882,7 +910,7 @@ function renderPrices(){
 (async()=>{try{
   if(window.atlasBundle)({dataset,world,prices,boxes}=window.atlasBundle);
   else [dataset,world,prices,boxes]=await Promise.all(['films.json','world.geojson','prices.json','boxes.json'].map(async file=>{
-    const r=await fetch('data/'+file+'?v=bi1');if(!r.ok)throw Error(file);return r.json();
+    const r=await fetch('data/'+file+'?v=cn400');if(!r.ok)throw Error(file);return r.json();
   }));
   films=dataset.films;
   for(const f of films){
@@ -896,7 +924,7 @@ function renderPrices(){
     }
   }
   priceIndex=d3.group(prices.offers.map(o=>({...o,per:o.cents/o.qty})),o=>o.film);
-  initControls();restoreLanguageState();render();document.body.dataset.ready='true';
+  initControls();restoreLanguageState();applyComparisonLink();render();document.body.dataset.ready='true';
   if(!manualMarket)detectRegion();else switchingLanguage=false;
   if(['#world','#insights','#collection','#prices'].includes(location.hash)){
     requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'}));

@@ -149,7 +149,7 @@ function englishPriceNote(s){
   if(priceNotes[s])return priceNotes[s];
   if(/^(淘优券|虎窝淘)收录/.test(s)){
     const platform=s.includes('天猫')?'Tmall':'Taobao',source=s.startsWith('淘优券')?'Taouq':'Hooos';
-    return platform+(s.includes('优惠')?' discount':' listing')+' via '+source+'. Check price and stock at checkout.'+(s.includes('2026')?' Listing mentions 2026. Check expiry.':'');
+    return platform+(s.includes('优惠')?' discount':' listing')+' via '+source+'. Check price and stock at checkout.'+(s.includes('五卷装拆售')?' Price for one roll from a five-pack.':'')+(s.includes('2026')?' Listing mentions 2026. Check expiry.':'');
   }
   return s.replace(/B&H 摄影目录 · PDF 第 (\d+) 页/,'B&H photography catalogue · PDF p. $1');
 }
