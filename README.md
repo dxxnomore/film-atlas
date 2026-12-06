@@ -1,0 +1,63 @@
+# Film Atlas — 世界胶卷图鉴
+
+An independent course prototype using D3.js and real Film Packaging Archive records. Static HTML/CSS/JavaScript, ready to host on GitHub Pages; no backend or API key is needed.
+
+[Open Film Atlas](https://dxxnomore.github.io/film-atlas/)
+
+GitHub Pages serves the `docs/` directory on the `main` branch.
+
+## Preview
+
+Serve `docs/` with a static HTTP server. The site uses local data, D3, map geometry and downloaded archive thumbnails. Do not open `index.html` with file:// because browsers restrict local JSON requests.
+
+## Data
+
+Run `python3 prepare_data.py` to regenerate the dataset from `raw/packaging.csv`, `raw/sheet-films.json` `raw/retail-rolls.json` and `raw/origin-review.json`. The code merges matching product/specification records, retains unknown values and original archive IDs, preserves ISO ranges, and keeps raw process labels. Brand origins are a separate manually curated reference table; they do not assert the manufacture location of any product. See the in-app data explanation for scope and limitations.
+
+The 633 catalogue entries cover 112 brands, 19 formats and 24 countries and territories. Of 164 previously unresolved entries, 132 have documented assignments, 26 have provisional assignments and 6 remain unresolved. Provisional records are flagged in the treemap, film details and exports. The unresolved index lists the remaining brands. See `docs/data/brand-origins.csv` for evidence `raw/retail-rolls.json` and `raw/origin-review.json` for the brand review and edition-specific notes.
+
+Source data and educational packaging scans: https://github.com/dekuNukem/Film-Packaging — dekuNukem and contributors. Source snapshot 2026-11-09, retrieved 2026-11-25. Packaging and image rights belong to the respective rights holders; the source archive MIT license applies to non-image code only. Contributor attribution appears in each film detail.
+
+The Big Film Database was evaluated but is not joined into this release. No current-production or historical-release timeline is claimed.
+
+D3: https://d3js.org/ (ISC license included). Basemap: https://github.com/holtzy/D3-graph-gallery/blob/master/DATA/world.geojson . Historical origins are placed using contemporary geography; the map is illustrative and is not a map of factory sites or historical borders.
+
+## Selection edition, December 6, 2026
+
+The two-level D3 treemap groups records by historical brand origin, then by brand. Area counts archived product and format entries. The Natural Earth projection in the masthead is decorative. The treemap, process and ISO bubble chart, catalogue and price comparison share a filter state.
+
+## Prices and historical sources
+
+The 2026-12-06 snapshot in `docs/data/prices.json` contains 1,417 records for 162 catalogue IDs. Current prices cover 142 IDs with 947 retail and 57 official offers. Another 318 records are unavailable or backordered and 95 are historical. Each record includes its source URL. Stock flags describe the retrieved listings and can change. Commercial search results can be older than the collection date. Always consult the linked product page before buying.
+
+Use `python3 price_audit.py` to validate the data. The optional argument `--csv prices.csv` exports the complete snapshot. The website exports the current catalogue selection with all periods and currencies. The optional argument `--check-online` checks 453 stable product variant IDs against public store catalogues and prints proposed changes as JSON. Review the sizes, counts and market before updating the data. A missing listing can result from pagination or a network failure. Nothing is changed automatically. The remaining records require manual review.
+
+A quote belongs to one film and format. For 135 only 36-exposure rolls qualify. The count for 135 and 120 is the number of rolls or the minimum purchase for a quantity discount. The count for 4×5 and 8×10 is the number of sheets in one box. The `cents` field stores the total in hundredths of USD, GBP, CNY, JPY or CZK. Divide by `qty` before ranking by unit price. Converted references are flagged and restricted to current prices. No shipping or extra checkout fees are added. British prices may include VAT.
+
+Historical prices use searchable catalogue text from the B&H photography editions of summer 2017, winter 2018, winter 2019 and summer 2019, plus the 2019 invoice and 2020 list prices reported by Johnny Martyr. The original catalogue PDFs could not be opened directly during collection. Edition names and PDF page references are included with the quotes. These are nominal observations, without inflation adjustments. Unavailable and historical observations do not compete for the lowest listed price.
+
+## Combined film finder
+
+Choose 135, 120, 4×5, 8×10 or any of 15 other formats. Each bubble groups the matching records by processing method and marked ISO. The diameter uses a square-root scale with a minimum for legibility. The printed count is exact. Expand the ISO axis to see every speed, range and missing-value group. Row and column labels support partial selection.
+
+Hover or keyboard focus previews packaging and names. Click or press Enter to pin the matching list and update the other views. While pinned, neighbouring bubbles show thumbnail tooltips. A second click or Escape clears the process and speed. Switching formats retains compatible filters. The clear button also clears the format.
+
+## Sheet film supplement
+
+The catalogue now contains 633 entries across 19 formats. It includes 601 archive entries and six additional retail roll formats. The supplement adds 15 four-by-five and 11 eight-by-ten entries for ILFORD, Kodak and Foma. Each record has a retail product reference, a product photo URL and an attribution. Sources include Analogue Wonderland and Glazer’s Camera. The ILFORD sheet film catalogue is at https://www.ilfordphoto.com/black-white-film/sheet-film . Some listings share representative packaging across sizes. Consult the format field and the product link for size. The product photographs remain the property of their respective owners.
+
+The supplement is separate from the packaging archive statistics. The price comparison covers all 26 sheet entries. One has only unavailable prices in this snapshot.
+
+## Model comparison and cartons
+
+Each column is a filtered stock. Points are individual retailer records. Horizontal displacement within a column prevents collisions. Vertical position uses exact unit price or the selected whole-box price. The default normalizes multipacks and quantity discounts by roll. The single-roll filter removes them. The film label selects its offer list, and each point links to its source.
+
+The 479 original roll entries use 96 retailer packaging references and 383 explicitly labelled carton illustrations. The latter project archive artwork or use a colour and text approximation. The side panels are illustrative. See docs/data/boxes.json for source links, image references and normalized artwork regions by stable ID. Carton photos can show a different pack count from individual quotes. All original scans are preserved. The photographs belong to the respective rights holders.
+
+## Brand and regional prices
+
+One chart combines local brand and retailer listings. A stock’s representative amount prioritizes the official store, then B&H, then a local seller, with bulk discounts ranked after ordinary packs. All matching local offers remain visible. A hollow marker means no matching local offer was found. It uses a single overseas quote converted at the ECB reference rates in prices.json. Switch to local-only to hide these points. Prices are observed snapshots and can vary by region, tax, stock and promotion.
+
+Five markets are available (CN, US, JP, GB, CZ). Automatic selection on HTTPS tries the same-origin country trace and then https://api.country.is/ without credentials or a referrer. The external service sees the connection IP. The app stores no IP. Unsupported countries default to US. If lookup fails or the page is offline, a timezone estimate or US default is labelled. Manual market selection is saved locally and disables lookup until automatic selection is restored.
+
+The China chart includes 59 Taobao and Tmall price observations from public indexes. Their links can lead to the index. Offers can expire and actual checkout prices can differ. The optional manual form saves personal CNY observations only in local browser storage. Both price exports omit personal entries. Run node market_test.cjs to check region selection and coverage.

@@ -1,0 +1,821 @@
+{
+  "reviewed": "2026-12-06",
+  "regions": {
+    "AU": [
+      "澳大利亚",
+      "Australia",
+      [
+        134,
+        -25
+      ]
+    ],
+    "TH": [
+      "泰国",
+      "Thailand",
+      [
+        101,
+        15
+      ]
+    ],
+    "FR": [
+      "法国",
+      "France",
+      [
+        2,
+        46
+      ]
+    ],
+    "RU": [
+      "俄罗斯",
+      "Russia",
+      [
+        95,
+        60
+      ]
+    ],
+    "HK": [
+      "中国香港",
+      "Hong Kong, China",
+      [
+        114.17,
+        22.32
+      ]
+    ],
+    "PT": [
+      "葡萄牙",
+      "Portugal",
+      [
+        -8,
+        39.5
+      ]
+    ],
+    "SG": [
+      "新加坡",
+      "Singapore",
+      [
+        103.8,
+        1.35
+      ]
+    ],
+    "PL": [
+      "波兰",
+      "Poland",
+      [
+        19,
+        52
+      ]
+    ],
+    "ES": [
+      "西班牙",
+      "Spain",
+      [
+        -3.7,
+        40
+      ]
+    ],
+    "FI": [
+      "芬兰",
+      "Finland",
+      [
+        26,
+        64
+      ]
+    ],
+    "NL": [
+      "荷兰",
+      "Netherlands",
+      [
+        5.3,
+        52.1
+      ]
+    ],
+    "NO": [
+      "挪威",
+      "Norway",
+      [
+        8,
+        61
+      ]
+    ]
+  },
+  "brands": {
+    "1Shot": {
+      "code": "AU",
+      "source": "https://brandsaustralia.com/wp-content/uploads/2025/06/1Shot-Reusable-Camera-Press-Release_AU.pdf#page=1",
+      "note": "Brands Australia 在墨尔本发布 1Shot 系列。馆藏 24 张装包装标明在中国封装。",
+      "query": "\"1Shot\" \"Color Print Film\" 400 brand made 35mm film",
+      "confidence": "high"
+    },
+    "A Girl Has Film": {
+      "code": "TH",
+      "source": "https://www.juksy.com/article/119227",
+      "note": "JUKSY 的特效底片专题将 A Girl Has Film 列为泰国品牌，并明确提到 Tetris 系列。",
+      "query": "\"A Girl Has Film\" Tetris 200 founder film repack country",
+      "confidence": "medium"
+    },
+    "Alfo": {
+      "code": "DE",
+      "source": "https://kameramuseum.de/objekte/alfocolor-pr-disc-film/",
+      "note": "包装印有 RINGFOTO。德国相机博物馆将 ALFOcolor 系列的经销方列为德国纽伦堡的 Ringfoto / ALFO Marketing。",
+      "query": "\"ALFOcolor\" PR-G Alfo film camera German brand origin",
+      "confidence": "medium"
+    },
+    "Alien Film": {
+      "code": "CN",
+      "source": "https://www.35mmc.com/26/04/2025/alien-film-nc400-original-wolfen-film-review/",
+      "note": "35mmc 的胶片评测将 Alienfilm 列为中国分装品牌。各型号采用的原片来自不同厂商。",
+      "query": "\"Alien Film\" 5207 250D film repacked brand China film Shanghai",
+      "confidence": "medium"
+    },
+    "Ansco": {
+      "code": "US",
+      "source": "https://collection.sciencemuseumgroup.org.uk/people/cp98589/ansco",
+      "note": "英国科学博物馆集团将品牌源头追溯到美国纽约的 Anthony 企业，1902 年合并后形成 Ansco 名称。",
+      "query": "Ansco photographic film brand history Binghamton company founded museum",
+      "confidence": "high"
+    },
+    "Arista.EDU": {
+      "code": "US",
+      "source": "https://www.freestylephoto.com/history-of-photography",
+      "note": "美国 Freestyle 于 2002 年推出 Arista.EDU 系列。",
+      "query": "\"Arista.EDU\" Freestyle own house brand film Los Angeles Foma Czech",
+      "confidence": "high"
+    },
+    "Bergger": {
+      "code": "FR",
+      "source": "https://bergger.com/fr/page/21-histoire",
+      "note": "Bergger 官网品牌史明确记载公司创立于法国。",
+      "query": "Bergger photography history French company founded BERGGER film France site:bergger.com",
+      "confidence": "high"
+    },
+    "Boots": {
+      "code": "GB",
+      "source": "https://www.boots-uk.com/about-boots/company-information/boots-heritage/",
+      "confidence": "high",
+      "note": "品牌历史始于 1849 年英国诺丁汉的第一家店铺。"
+    },
+    "Building 2": {
+      "code": "AU",
+      "source": "https://fashionjournal.com.au/life/i-spoke-to-four-young-melbourne-creatives-to-figure-out-what-life-is-like-for-international-students-right-now/",
+      "note": "包装印有澳大利亚墨尔本 Building 2 Darkroom，当地采访也记载其位于 Brunswick。",
+      "query": "\"Building 2\" 250D 500T Kodak film repack country building2 film",
+      "confidence": "high"
+    },
+    "Bureau for the Propaganda of Soviet Film Art": {
+      "code": "RU",
+      "source": "https://russianartarchive.net/ru/catalogue/organization/OXRZ",
+      "note": "俄罗斯艺术档案将该苏联机构列在莫斯科，包装也印有莫斯科地址。按今天的地理位置归入俄罗斯。",
+      "query": "\"Бюро пропаганды советского киноискусства\" пленка Москва обратимая фото пленка СССР",
+      "confidence": "high"
+    },
+    "Camera Film Photo Limited": {
+      "code": "HK",
+      "source": "https://camerafilmphoto.com/pages/about-cfp",
+      "note": "Camera Film Photo 在中国香港注册并设总部，Kiki Pan 320 按包装上的品牌方归类。",
+      "query": "\"Camera Film Photo Limited\" kiki pan brand Hong Kong founder film",
+      "confidence": "high"
+    },
+    "Candido": {
+      "code": "GB",
+      "source": "https://dupli.co.uk/pages/candido",
+      "note": "Candido Collective 的品牌团队位于英国伦敦，创始人把灵感来源追溯至葡萄牙的一次旅行。",
+      "query": "Candido film founders UK London 400 photography film about us",
+      "confidence": "medium"
+    },
+    "CatLABS": {
+      "code": "US",
+      "source": "https://www.catlabs.info/about-us",
+      "note": "CatLABS 在美国波士顿经营摄影器材店，官网明确将 X FILM 列为自有品牌。",
+      "query": "CatLABS founder film Boston Massachusetts X Film aboutus",
+      "confidence": "high"
+    },
+    "Cinemot": {
+      "code": "PT",
+      "source": "https://www.maquinasdeoutrostempos.pt/onlinestore/rolos-135/3377-cinemot-lisboa-1999-35-mm-a-cores-iso-400.html",
+      "note": "包装标明葡萄牙生产。Máquinas de Outros Tempos 的 Lisboa 1999 商品页说明该款在波尔图手工分装。",
+      "query": "Cinemot Lisboa 1999 photographic film Portugual lab founded brand history",
+      "confidence": "high"
+    },
+    "Club Color": {
+      "code": "DE",
+      "source": "https://filmphotography.eu/film/club-color-ncs-200/",
+      "note": "包装印有 derclub.de，Club Color NCS 系列由德国贝塔斯曼旗下的读者俱乐部销售。馆藏 800 包装只标明欧盟制造。",
+      "query": "\"Club Color\" \"Natural Color System\" 35mm film manufacturer country",
+      "confidence": "medium"
+    },
+    "Cyberpunk": {
+      "code": "UN",
+      "source": "https://shellzine.net/cyberpunk-35mm-film-review/",
+      "note": "香港零售商提到供货商位于中国，包装没有说明品牌创立地。400D 和 800T 的原片线索见评测。",
+      "query": "\"Cyberpunk\" \"400D\" AHU film 800T brand origin China 35mm film",
+      "confidence": "low",
+      "extra": "https://filmphotography.eu/film/cyberpunk-400d/"
+    },
+    "Efiniti": {
+      "code": "SG",
+      "source": "https://links.sgx.com/1.0.0/corporate-announcements/R2FY1L4R74AXM5VW/289742_GSH_AR%28FY2013%29_Final.pdf#page=3",
+      "note": "新加坡 GSH 集团年报将 efiniti 列为自有品牌。馆藏 UXi Super 200 包装标明日本制造。",
+      "query": "\"Efiniti\" film company UXi Super 200 brand country Malaysia Japan",
+      "confidence": "medium"
+    },
+    "Escura": {
+      "code": "HK",
+      "source": "https://www.indiegogo.com/en/projects/carbon/escura-instant-60s-hand-powered-instant-camera",
+      "note": "Escura 的早期项目由中国香港 Graphic Guides Design 旗下 CARBON 发起，设计团队有香港及泰国成员。",
+      "query": "\"Escura\" film Hong Kong brand EDO Ukiyo camera team history",
+      "confidence": "medium"
+    },
+    "Famous Brand Labs": {
+      "code": "US",
+      "source": "https://www.ftc.gov/sites/default/files/documents/commission_decision_volumes/volume-79/ftc_volume_decision_79_july_-_december_1971pages_919-1020.pdf#page=43",
+      "note": "美国联邦贸易委员会将 Famous Brand 列为宾夕法尼亚州 Film Corporation of America 的商号。",
+      "query": "\"Famous Brand Labs\" Color Negative Film processing company US address photography",
+      "confidence": "high"
+    },
+    "Film Corporation of America": {
+      "code": "US",
+      "source": "https://www.ftc.gov/sites/default/files/documents/commission_decision_volumes/volume-79/ftc_volume_decision_79_july_-_december_1971pages_919-1020.pdf#page=43",
+      "note": "据美国联邦贸易委员会档案，公司在美国宾夕法尼亚州登记。馆藏两个 TriFCA 版本均由英国分公司发行，包装标明英格兰制造。",
+      "query": "\"Film Corporation of America\" TriFCA manufacturer headquarters photo film 1930s",
+      "confidence": "high"
+    },
+    "Film Never Die": {
+      "code": "AU",
+      "source": "https://filmneverdie.com/pages/about-us-full-intro",
+      "confidence": "high",
+      "note": "2011 年从面向澳大利亚胶片市场的网店起步。"
+    },
+    "Film Photography Project": {
+      "code": "US",
+      "source": "https://filmphotographyproject.com/about/",
+      "note": "Michael Raso 于 2009 年在美国创办 Film Photography Project，团队在新泽西州开展胶片业务。",
+      "query": "\"Film Photography Project\" Michael Raso company based New Jersey film FPP founded",
+      "confidence": "high"
+    },
+    "Filmfabrik Köpenick": {
+      "code": "DE",
+      "source": "https://kameramuseum.de/firmen/kodak-ddr/",
+      "note": "德国相机博物馆记录该胶片厂位于柏林科佩尼克，按今天的地理位置归入德国。",
+      "query": "\"Filmfabrik Köpenick\" Berlin Dekopan Geschichte Werk Fotochemische DDR",
+      "confidence": "high"
+    },
+    "Foton": {
+      "code": "PL",
+      "source": "https://mbc.cyfrowemazowsze.pl/Content/1088/PDF/1088.pdf#page=5",
+      "note": "波兰华沙的 Foton 感光材料厂生产 Fotopan 系列，地方报刊的工厂报道记录了品牌沿革。",
+      "query": "Foton Fotopan Warszawskie Zakłady Fotochemiczne Foton historia Warszawa fotopan",
+      "confidence": "high"
+    },
+    "Freestyle": {
+      "code": "UN",
+      "source": "https://www.pandacamera.com/products/freestyle-400d-36exp-135-35mm-color-negative-film",
+      "note": "500T 盒上印有 Kodak VISION3 5219。同品牌的 400D 有台湾手工分装记录，500T 的品牌起源地仍待核实。",
+      "query": "\"Freestyle\" 400D 底片 台灣 手工分裝 自由式 自由式底片  負片 Freestyle TW",
+      "confidence": "low",
+      "extra": "https://www.pandacamera.com/zh/products/freestyle-vision3-500t-5219-36exp-135-35mm-motion-picture-film"
+    },
+    "Fukkatsu": {
+      "code": "HK",
+      "source": "https://www.digitalcameraworld.com/cameras/film-cameras/the-worlds-smallest-interchangeable-lens-camera-is-a-tiny-mechanical-masterpiece",
+      "note": "摄影媒体将 Fukkatsu 110 的早期团队追溯至中国香港的 Films Reborn，另有从香港发货的记录。",
+      "query": "\"Fukkatsu\" \"Films Reborn\" 110 film company Hong Kong Lomography Chinese 110 produced Fukkatsu origin",
+      "confidence": "medium",
+      "extra": "https://filmphotographyproject.com/mystery-missing-fukkatsu-110-film/"
+    },
+    "GAF": {
+      "code": "US",
+      "source": "https://www.si.edu/object/SILNMAHTL_16975",
+      "note": "史密森学会收录纽约 General Aniline & Film 的商品目录。两款 GAF 反转片的包装均标明美国制造。",
+      "query": "GAF Color Slide Film General Aniline film corporation history USA New York",
+      "confidence": "high"
+    },
+    "Great Films Processing": {
+      "code": "UN",
+      "source": "https://fp-archive.com/film_packaging/lowres/00445_000.jpg",
+      "note": "包装上标示 Kodachrome 预付冲洗邮袋，缺少冲印商地址。仅凭胶片商标无法确定冲印服务商的起源地。",
+      "query": "\"Great Films Processing\" Kodachrome film photo processing lab location",
+      "confidence": "low"
+    },
+    "GT Photo": {
+      "code": "FR",
+      "source": "https://gtcompany.fr/wp-content/uploads/2024/08/PRESS-RELEASE_IFA_EN.pdf#page=2",
+      "note": "GT24 包装署名 GT Company，该公司于 2013 年在法国创立。",
+      "query": "\"GT Photo\" \"GT24\" 35mm film camera photographic",
+      "confidence": "high"
+    },
+    "Hands On Film": {
+      "code": "SG",
+      "source": "https://www.sgpbusiness.com/company/Hands-On-Film",
+      "note": "新加坡商号注册资料列明品牌于 2022 年登记，Midnight 1600 包装也标明新加坡制造。",
+      "query": "\"Hands On Film\" Singapore Midnight 1600 about us",
+      "confidence": "high"
+    },
+    "Hansa": {
+      "code": "HU",
+      "source": "https://www.lomography.com/films/871980850-hansacolor-100-super-plus/photos/29196315",
+      "note": "原盒注明分装商为匈牙利布达佩斯的 Foto Werner Bt.，据此暂归匈牙利。",
+      "query": "\"Hansa\" \"Hansacolor\" Hungary Hansa film 35mm Hungary 100 Ferrania negative Hungarian",
+      "confidence": "medium",
+      "extra": "https://www.cegbongeszo.hu/tevekenysegek_hu/Fotocikkek%2Bnagykereskedelme-953.htm?lng=en"
+    },
+    "Hazenfilm": {
+      "code": "ES",
+      "source": "https://hazen.film/es/content/3-sobre-nosotros",
+      "note": "Hazenfilm 在西班牙马德里经营。Sorolla Chrome 原盒注明胶片在美国制造、在西班牙包装。",
+      "query": "\"Hazenfilm\" Spain founded film based in Spain Madrid Hazenfilm Spanish analog film brand Spain",
+      "confidence": "high"
+    },
+    "Herzog": {
+      "code": "DE",
+      "source": "https://libmma.contentdm.oclc.org/digital/api/collection/p15324coll19/id/5043/download#page=1",
+      "note": "Johannes Herzog 于 1866 年在德国不来梅附近创办感光材料厂。Duxopan 包装列出其后继公司 Herzog Filme 及德国制造标识。",
+      "query": "\"Herzog\" Fotopapier Geschichte Fotochemie Photochemische Fabrik Bremen fotografische filme Herzog 1866 Germany Duxopan",
+      "confidence": "high"
+    },
+    "Hope Film": {
+      "code": "UN",
+      "source": "https://mensuno.hk/toy/%E7%89%B9%E6%95%88%E8%8F%B2%E6%9E%97%E6%8E%A8%E8%96%A6",
+      "note": "台湾有该品牌的销售与使用记录，包装使用日文和英文，品牌创立地仍待原始资料确认。",
+      "query": "\"Hope Film\" 底片 品牌 台灣 希望底片 泡泡  台灣原創 品牌 台灣品牌 日系 品牌",
+      "confidence": "low"
+    },
+    "Ificolor": {
+      "code": "FI",
+      "source": "https://teollisoikeuslehdet.prh.fi/gazette/trademark/2014/gazette_2014_23.pdf#page=14",
+      "note": "芬兰商标公报列明 IFI 与 IFICOLOR 同属芬兰 Ifolor Oy。按品牌沿革归入芬兰，档案内 SHR 100 标明日本制造。",
+      "query": "\"Ificolor\" ifi suomi valokuvafilmien ifi perustettu historia Ifi Finland Finland Ificolor",
+      "confidence": "medium"
+    },
+    "Impossible Project": {
+      "code": "NL",
+      "source": "https://press.polaroid.com/en/about/",
+      "note": "项目于 2008 年从保留荷兰恩斯赫德的宝丽来即时胶片工厂起步，按这座工厂所在地区归类。",
+      "query": "Impossible Project instant film saved factory history Netherlands Enschede Polaroid founded",
+      "confidence": "high"
+    },
+    "JCH": {
+      "code": "JP",
+      "source": "https://www.japancamerahunter.com/about/",
+      "note": "Bellamy Hunt 在东京经营的 Japan Camera Hunter 于 2011 年创立。",
+      "query": "JCH StreetPan founded based in Japan Bellamy Hunt Japan Camera Hunter",
+      "confidence": "high"
+    },
+    "Jessops": {
+      "code": "GB",
+      "source": "https://www.jessops.com/c/about-us",
+      "confidence": "high",
+      "note": "品牌始于 1935 年英国莱斯特的第一家门店。"
+    },
+    "Kids Station Toys": {
+      "code": "US",
+      "source": "https://www.cpsc.gov/Recalls/2008/kids-station-toys-recalls-little-tikes-toy-cell-phones-due-to-choking-hazard",
+      "note": "按包装署名的 Kids Station Toys International 及同期监管资料所列的美国迈阿密地址暂归美国。",
+      "query": "\"KIDS STATION TOYS\" limited \"Miami\" company site:cpsc.gov Miami Florida Toy recall kid station toys kids station 2008",
+      "confidence": "medium"
+    },
+    "Kirkland Signature": {
+      "code": "US",
+      "source": "https://www.costco.com/f/-/connection-publishers-note-a-brand-above-september-2022",
+      "note": "美国 Costco 于 1995 年推出的自有品牌。",
+      "query": "Kirkland Signature Costco USA founding brand Kirkland history site:costco.com",
+      "confidence": "high"
+    },
+    "Klick": {
+      "code": "GB",
+      "source": "https://find-and-update.company-information.service.gov.uk/company/00415256/filing-history/MjAyNDY1NTgzOWFkaXF6a2N4/document#page=8",
+      "note": "原盒标识为 Klick Photopoint，英国公司档案记载其所属集团在苏格兰格拉斯哥设总部、在威肖设冲洗厂。",
+      "query": "Klick Photopoint photo processing founded Edinburgh history UK film developing Scottish",
+      "confidence": "high"
+    },
+    "Kosmo Foto": {
+      "code": "GB",
+      "source": "https://kosmofoto.com/author/kosmofoto/",
+      "note": "居住在伦敦的 Stephen Dowling 于 2012 年创办 Kosmo Foto，后来推出胶片。Mono 包装标明在欧盟为该品牌制造。",
+      "query": "site:kosmofoto.com Kosmo Foto based London formed Mono film Czech Republic",
+      "confidence": "high"
+    },
+    "Leica": {
+      "code": "DE",
+      "source": "https://leica-camera.com/sites/default/files/2025-03/Press-Release_Book_Four-Generations-Leitz-in-Company-Management.pdf#page=1",
+      "confidence": "high",
+      "note": "品牌历史可追溯到德国韦茨拉尔的 Leitz 光学企业。"
+    },
+    "Lloyds Pharmacy": {
+      "code": "GB",
+      "source": "https://en.wikipedia.org/wiki/LloydsPharmacy",
+      "note": "品牌始于 1973 年英格兰沃里克郡的药房。两款自有品牌胶卷均印有英国考文垂地址，并标注欧盟制造。",
+      "query": "Lloyds Pharmacy 1973 first shop England Warwickshire Lloydspharmacy history",
+      "confidence": "high"
+    },
+    "MarixFilm": {
+      "code": "JP",
+      "source": "https://marixfilm.com/pages/corporate",
+      "note": "MARIX 是日本胶片品牌，档案包装列有大阪地址。",
+      "query": "MarixFilm Japan マリックスフィルム カラーネガフィルム 大阪 会社概要",
+      "confidence": "high"
+    },
+    "Marvel": {
+      "code": "US",
+      "source": "https://www.sec.gov/Archives/edgar/data/933730/000111667905001383/ex99-1.txt",
+      "note": "按纽约的漫威角色授权品牌归入美国。档案中《神奇四侠》和《蜘蛛侠 2》两款包装都标明中国制造。",
+      "query": "site:sec.gov Marvel Entertainment principal New York headquarters licensing Marvel characters 2005 spider 2005 Disney marvel",
+      "confidence": "high"
+    },
+    "Max Spielmann": {
+      "code": "GB",
+      "source": "https://lbndaily.co.uk/amp/work-starts-on-8m-wirral-max-spielmann-hub/",
+      "note": "Max Spielmann 是 1951 年创立的英国冲印连锁品牌。",
+      "query": "Max Spielmann first shop Liverpool 1949 photographic printing history site:maxphoto.co.uk",
+      "confidence": "high"
+    },
+    "Minox": {
+      "code": "DE",
+      "source": "https://www.minox-optics.com/en/BLOG/Storys/MINOX-Geschichte/",
+      "note": "按 1945 年成立的德国 MINOX 公司归类。更早的 VEF MINOX 相机于 1938 年已在拉脱维亚上市。",
+      "query": "Minox company history Riga VEF Germany Minox founded Wetzlar Walter Zapp MINOX website",
+      "confidence": "medium",
+      "extra": "https://www.archiv.org.lv/vef100/?page_id=93"
+    },
+    "Mira Films": {
+      "code": "FR",
+      "source": "https://mira.film/",
+      "note": "两位创办人曾在法国巴黎的冲印实验室共事，2022 年创办 Mira Films。馆藏 Mira 800 包装标注法国制造。",
+      "query": "\"Mira Films\" \"800\" colour film photography Australia brand founders film",
+      "confidence": "high"
+    },
+    "Mr. Negative": {
+      "code": "AU",
+      "source": "https://mrnegative.com.au/pages/about-us",
+      "confidence": "high",
+      "note": "品牌创立于澳大利亚维多利亚州的 Footscray。"
+    },
+    "Mutascan": {
+      "code": "FI",
+      "source": "https://haku.vainu.com/company/elokuvakonepaja-oy-taloustiedot-ja-liikevaihto/FI06669864/yritystiedot",
+      "note": "Mutascan 是芬兰赫尔辛基 Elokuvakonepaja Oy 登记的商号。馆藏 30 米装的原片为 Kodak VISION3 500T 5219。",
+      "query": "\"Mutascan\" photographic film kodak 500t Finland film lab brand home",
+      "confidence": "high"
+    },
+    "Mystic Color Lab": {
+      "code": "US",
+      "source": "https://storage.googleapis.com/mnhs-finding-aids-public/library/findaids/gr00044/pdfa/gr00044-00016.pdf#page=129",
+      "note": "品牌于 1969 年创立，总部在美国康涅狄格州米斯蒂克。馆藏 ISO 200 包装标明意大利制片、美国后加工。",
+      "query": "\"Mystic Color Lab\" founded Mystic Connecticut film lab photographic mail order",
+      "confidence": "high"
+    },
+    "Nishika": {
+      "code": "US",
+      "source": "https://www.cameramanuals.org/booklets/nishika_pr.pdf#page=4",
+      "note": "Nishika 品牌的地址位于美国内华达州亨德森。馆藏 ISO 100 彩色负片包装标注德国制片、香港组装。",
+      "query": "Nishika 3D film camera corporation Henderson Nevada company origin US 1989",
+      "confidence": "high"
+    },
+    "Ogapan": {
+      "code": "DE",
+      "source": "https://kameramuseum.de/objekte/oga-franka/",
+      "note": "Ogapan 胶卷盒印有 OGA 标志及德国慕尼黑 Obergassner KG 的名称和地址，与德国相机博物馆档案吻合。",
+      "query": "\"Ogapan\" film panchromatic home film ogapan origin",
+      "confidence": "high"
+    },
+    "One Instant": {
+      "code": "AT",
+      "source": "https://the.supersense.com/pages/one-instant-classic",
+      "note": "奥地利维也纳 SUPERSENSE 于 2018 年为 ONE INSTANT 发起众筹，并在维也纳工坊手工制作撕拉片。",
+      "query": "\"One Instant\" film history Vienna Austria project supersense",
+      "confidence": "high"
+    },
+    "Optik Oldschool": {
+      "code": "DE",
+      "source": "https://www.optik-oldschool.com/de/policies/legal-notice",
+      "note": "Optik Oldschool 的注册公司及冲印实验室均位于德国杜塞尔多夫，Motion 200T 的包装也列出了当地地址。",
+      "query": "\"Optik Oldschool\" film founding about Germany Düsseldorf gegründet",
+      "confidence": "high"
+    },
+    "PandaCamera": {
+      "code": "HK",
+      "source": "https://www.pandacamera.com/",
+      "note": "PandaCamera 是香港的胶片店。馆藏 DoubleX 包装标注在香港手工分装。",
+      "query": "\"PandaCamera\" \"Double X\" 胶卷 film shop 分装 5222 panda camera",
+      "confidence": "high"
+    },
+    "Perfect Photo Inc.": {
+      "code": "US",
+      "source": "https://www.sec.gov/news/digest/1960/dig082660.pdf#page=2",
+      "note": "美国证券交易委员会 1960 年的资料列明 Perfect Photo 位于费城。馆藏 Perfect-Pan 由该公司委托生产，包装标注比利时制造。",
+      "query": "\"Perfect Photo Inc.\" \"Perfect-Pan\" Philadelphia roll film company origin",
+      "confidence": "high"
+    },
+    "Perutz": {
+      "code": "DE",
+      "source": "https://stadt.muenchen.de/infos/otto-perutz-strasse.html",
+      "note": "Otto Perutz 于 1880 年在德国慕尼黑创办摄影干版工厂，后来扩展至胶片生产。",
+      "query": "Perutz history photographic film founded Munich 1880 Otto Perutz company",
+      "confidence": "high"
+    },
+    "Photocité": {
+      "code": "FR",
+      "source": "https://origami-entreprises.fr/entreprise/702019902/histoire/",
+      "note": "Photocité 是法国 France Loisirs 注册的摄影品牌。馆藏 ISO 400 负片包装标注日本制造。",
+      "query": "\"Photocité\" marque création histoire France développement photo magasins Photo Service laboratoire CEWE",
+      "confidence": "high"
+    },
+    "Polaroid Originals": {
+      "code": "NL",
+      "source": "https://www.prnewswire.com/news-releases/polaroid-and-polaroid-originals-to-further-integrate-business-units-and-strategy-under-newly-established-polaroid-bv-with-oskar-smolokowski-former-ceo-of-polaroid-originals-at-the-helm-300704069.html",
+      "note": "按 2017 年 Polaroid Originals 的发行主体 Impossible B.V. 及其荷兰恩斯赫德胶片厂归类。品牌早期也在柏林运营，原 Polaroid 品牌始于美国。",
+      "query": "\"Polaroid Originals\" launch 2017 brand introduction Enschede Netherlands company headquarters site:polaroid.com",
+      "confidence": "medium",
+      "extra": "https://support.polaroid.com/hc/en-us/article_attachments/115026151447#page=72"
+    },
+    "Porst": {
+      "code": "DE",
+      "source": "https://www.lippisches-kameramuseum.de/Photo-Porst.htm",
+      "note": "Hanns Porst 于 1919 年在德国纽伦堡创办摄影商店，后来发展为销售自有品牌的连锁商家。",
+      "query": "Photo Porst history Fürth Nürnberg founder 1919 photo film history",
+      "confidence": "high"
+    },
+    "Premium": {
+      "code": "GB",
+      "source": "https://find-and-update.company-information.service.gov.uk/company/00976983",
+      "note": "依馆藏包装上的委托方归类。Premium Super XG 由英国伦敦 Tudor Photographic Group 委托，在中国获授权生产。",
+      "query": "\"Premium\" \"Super XG\" photographic film 35mm film brand 200 origin",
+      "confidence": "medium"
+    },
+    "PrinzColor": {
+      "code": "GB",
+      "source": "https://www.fotointern.ch/wp-uploads/2016/03/Tabelle_Hausmarkenfilm_200316.pdf#page=6",
+      "note": "PrinzColor 是英国 Dixons 的自有品牌。馆藏 1975 年到期的彩色负片包装标注意大利制造。",
+      "query": "\"Prinzcolor\" film Dixons brand exclusive UK colour negative photographic shop",
+      "confidence": "high"
+    },
+    "Reflx Lab": {
+      "code": "CN",
+      "source": "https://reflxlab.com/pages/faq",
+      "note": "官网标明所在地为中国深圳，商标申请人为深圳企业。Reflx Lab 也将其他厂商的电影原片分装成摄影胶卷。",
+      "confidence": "high",
+      "query": "\"Reflx Lab\" founded in Shenzhen China brand film Reflx Lab origin founder",
+      "extra": "https://trademarks.justia.com/985/84/reflx-98584600.html"
+    },
+    "Reto": {
+      "code": "HK",
+      "source": "https://2026.bodw.com/en/speakers/alan-mok",
+      "note": "RETO Production 于 2018 年创立，品牌来自香港。馆藏 Amber D400 包装标注中国制造。",
+      "query": "RETO camera Hong Kong about us Amber D400 site:retoproject.com",
+      "confidence": "high"
+    },
+    "Robot": {
+      "code": "DE",
+      "source": "https://www.lippisches-kameramuseum.de/Robot.htm",
+      "note": "Robot 来自德国杜塞尔多夫的 Berning 公司。NR-Cassette 原盒标注德国制造，包装所指的是片盒。",
+      "query": "Robot NR cassette film Germany Robot Berning Düsseldorf history camera",
+      "confidence": "high"
+    },
+    "Rossmann": {
+      "code": "DE",
+      "source": "https://www.rossmann.de/dam/jcr%3A66fde589-9b85-4948-ba29-5410afc2d9be/Rossmann_Unternehmensbroschuere_2017.pdf#page=4",
+      "confidence": "high",
+      "note": "首店于 1972 年在德国汉诺威开业。"
+    },
+    "SantaColor": {
+      "code": "FI",
+      "source": "https://santa1000.com/santafilm-announcement",
+      "note": "SantaColor 由芬兰团队推出，早期版本使用美国制造的胶片，在芬兰手工分装。品牌后来转交德国 Optik Oldschool。",
+      "query": "SantaColor 100 film developed Finland founders Kamerastore USA santacolor official",
+      "confidence": "high"
+    },
+    "Schlecker Fotoland": {
+      "code": "DE",
+      "source": "https://www.munzinger.de/register/portrait/biographien/schlecker%20anton/00/21018",
+      "note": "Schlecker 的首家日化店于 1975 年在德国基希海姆开业。AS Color 按自有品牌的零售商归组。",
+      "confidence": "high",
+      "query": "Schlecker Fotoland AS Color Germany Schlecker Ursprung Ehingen Drogeriekette"
+    },
+    "Scotch": {
+      "code": "US",
+      "source": "https://www.3m.com/3M/en_US/about-3m/history/",
+      "note": "Scotch 是美国 3M 的品牌。这盒 EXL 100 印有 3M Italia 及欧洲共同体制造字样，具体工厂待核。",
+      "confidence": "high",
+      "query": "Scotch colour EXL 100 film 3M Scotch trademark history Minnesota 3m Scotch brand history",
+      "extra": "https://ised-isde.canada.ca/cipo/trademark-search/pdf/0245332?lang=eng#page=1"
+    },
+    "Seagull": {
+      "code": "CN",
+      "source": "https://raw.githubusercontent.com/dekuNukem/Film-Packaging/master/film_packaging/lowres/00463_001.jpg",
+      "note": "海鸥彩色 IR100 的中英文说明书均标明上海感光胶片一厂，地址为中国上海漕河泾。",
+      "confidence": "high",
+      "query": "Seagull Color IR100 film Chinese camera Seagull IR100 Shanghai China film",
+      "extra": "https://raw.githubusercontent.com/dekuNukem/Film-Packaging/master/film_packaging/lowres/00463_002.jpg"
+    },
+    "Shanghai": {
+      "code": "CN",
+      "source": "https://www.shjcfilm.com/",
+      "note": "上海牌 GP3 起源于上海，档案中 127 画幅的包装列有上海剑诚实业。",
+      "confidence": "high",
+      "query": "上海 GP3 胶卷 上海感光胶片总厂 申光 历史 品牌"
+    },
+    "Sharan": {
+      "code": "JP",
+      "source": "https://bluemooncamera.com/museum/exhibit/269/sharan-replica-cameras/1000",
+      "note": "Sharan 为日本微型相机系统，品牌与 MegaHouse 关联。按相机系统归组。",
+      "confidence": "high",
+      "query": "Sharan Minox  film  miniature cameras company Japan Megahouse Sharan film Japan origin"
+    },
+    "Silberra": {
+      "code": "RU",
+      "source": "https://karlchild.wixsite.com/shootfilm/single-post/2017/11/02/featured-article-silberra-films",
+      "note": "创始团队访谈将 Silberra 品牌的推出时间追溯到 2017 年，团队在俄罗斯开展胶片业务。",
+      "confidence": "high",
+      "query": "Silberra Pan 100 film brand founder St Petersburg Russia film silberra founded",
+      "extra": "https://karlchild.wixsite.com/shootfilm"
+    },
+    "Space Cat Film": {
+      "code": "TH",
+      "source": "https://www.lemon8-app.com/%40paint.p_/7169271810821833217?region=th",
+      "note": "Mars 250D 包装列出 Spacecatbkk 和 Spacecatlab。当地摄影者将同系列胶卷追溯到泰国 Space Cat Lab，按工作室所在地推定。",
+      "confidence": "medium",
+      "query": "\"Space Cat Film\" \"Mars\" 250D film founded brand country 35mm film",
+      "extra": "https://raw.githubusercontent.com/dekuNukem/Film-Packaging/master/film_packaging/lowres/00227_000.jpg"
+    },
+    "Star Foto": {
+      "code": "UN",
+      "source": "https://raw.githubusercontent.com/dekuNukem/Film-Packaging/master/film_packaging/lowres/00747_000.jpg",
+      "note": "外盒仅标示欧洲共同体制造。英国和荷兰都有相近商号，现有资料无法把这盒彩色负片对应到具体企业。",
+      "confidence": "low",
+      "query": "\"Star Foto\" \"Colour Film for Prints\" film developing Star Foto UK 35mm"
+    },
+    "Stavanger Foto": {
+      "code": "NO",
+      "source": "https://www.stavangerfoto.no/inspirasjon/100-%C3%A5r-med-fotohistorie",
+      "note": "Stavanger Foto 官网记录了挪威斯塔万格当地的店铺沿革。Frontier 按包装上的店铺品牌归组。",
+      "confidence": "high",
+      "query": "Stavanger Foto history Norway om oss grunnlagt Stavanger foto butikk"
+    },
+    "Street Candy Film": {
+      "code": "FR",
+      "source": "https://www.thecanistr.com/film-stocks/street-candy-atm400",
+      "note": "按创始人 Vincent Moschetti 的早期访谈及 ATM400 品牌档案推定为法国。",
+      "confidence": "medium",
+      "query": "Street Candy Film ATM 400 where founded Vincent Moschetti France Ireland brand film launch",
+      "extra": "https://analoguewonderland.co.uk/blogs/film-photography-blog/street-candy-35mm-film-a-treat-for-the-eyes"
+    },
+    "SupaSnaps": {
+      "code": "GB",
+      "source": "https://www.warc.com/en/article/snap-happy---how-supasnaps-snapped-up-the-market-with-snappit-b8db4f4cdcc8467782e14332d659f6bb",
+      "note": "SupaSnaps 是英国冲印连锁品牌。其 Snappit 活动于 1988 年在苏格兰试行。",
+      "confidence": "high",
+      "query": "SupaSnaps Snappit film UK origins chain first store",
+      "extra": "https://find-and-update.company-information.service.gov.uk/company/05120081"
+    },
+    "Tasma": {
+      "code": "RU",
+      "source": "https://tasma.ru/en/about-us/",
+      "note": "塔斯马官网将厂史追溯至 1933 年在喀山成立的第八胶片厂，按今天的地理位置归入俄罗斯。",
+      "confidence": "high",
+      "query": "Tasma film official Kazan history year Тасма история фотопленка Казань завод"
+    },
+    "Three Film Rolls": {
+      "code": "CN",
+      "source": "https://raw.githubusercontent.com/dekuNukem/Film-Packaging/master/film_packaging/lowres/00059_000.jpg",
+      "note": "5207 外盒的中英文公司名都指向杭州，按包装上的品牌方归入中国。",
+      "confidence": "high",
+      "query": "\"Three Film Rolls\" 5207 250d film film brand country repack 三卷胶卷"
+    },
+    "Triple-Print Film Labs": {
+      "code": "US",
+      "source": "https://www.ftc.gov/sites/default/files/documents/commission_decision_volumes/volume-79/ftc_volume_decision_79_july_-_december_1971pages_919-1020.pdf#page=43",
+      "note": "美国联邦贸易委员会记录了宾夕法尼亚州 Film Corporation of America 所用的 Triple-Print 商号。",
+      "confidence": "high",
+      "query": "\"Triple-Print film labs\" history USA film photography lab Triple Print film color",
+      "extra": "https://trademarks.justia.com/owners/film-corporation-of-america-98766/"
+    },
+    "VEB Fotochemische Werke Berlin": {
+      "code": "DE",
+      "source": "https://kameramuseum.de/firmen/kodak-ddr/",
+      "note": "原东德企业位于柏林科佩尼克，德国相机博物馆记载了该厂的历史名称与厂址。",
+      "confidence": "high",
+      "query": "\"VEB Fotochemische Werke Berlin\" Dekopan film Berlin Köpenick history"
+    },
+    "Walgreen": {
+      "code": "US",
+      "source": "https://corporate.walgreens.com/about-us/our-history/",
+      "note": "Walgreen 品牌起源于 1901 年的美国芝加哥。馆藏 620 胶卷为其自有品牌。",
+      "confidence": "high",
+      "query": "Walgreens brand history store Chicago Walgreens 1901 company Walgreens.com"
+    },
+    "Walkens": {
+      "code": "AU",
+      "source": "https://walkens.com.au/pages/faqs-contact",
+      "note": "Walkens 官网注明摄影商店和冲印实验室位于澳大利亚墨尔本。",
+      "confidence": "high",
+      "query": "WALKENS House of Film founded 2016 Australia Melbourne shop history walkens film speed 400"
+    },
+    "Werlisa": {
+      "code": "ES",
+      "source": "https://ceres.mcu.es/pages/Main?idt=168780&inventary=CE109392&museum=MT&table=FMUS",
+      "note": "西班牙文化部门的馆藏资料记载，Werlisa 由巴塞罗那的 Certex 公司创立。",
+      "confidence": "high",
+      "query": "Werlisa Sport 100 camera Certex Spain history Barcelona Werlisa camera Spain"
+    },
+    "Yashica": {
+      "code": "JP",
+      "source": "https://www.yashica.com/our-history",
+      "note": "Yashica 官网记载公司于 1949 年创立于日本长野。",
+      "confidence": "high",
+      "query": "Yashica origin founded 1949 Japan Nagano company Yashica history cameras site:yashica.com"
+    },
+    "York Photo Labs": {
+      "code": "US",
+      "source": "https://www.sec.gov/Archives/edgar/data/791050/000119380503001203/w300842_10k-photoworks.txt",
+      "note": "美国上市公司年报将 York 列为 District Photo 使用的商号。该品牌在美国马里兰州运营。",
+      "confidence": "high",
+      "query": "York Photo labs DXG 200 35mm history company founded Maryland film D H Fotoware York photo lab origin",
+      "extra": "https://insight.rpxcorp.com/litigation_documents/10025065#page=2"
+    }
+  },
+  "editions": {
+    "00194_000.jpg": [
+      "官方产品页注明，120 版 250D 由 65 mm 电影原片 5207 分装。",
+      "https://reflxlab.com/en-de/products/reflx-lab-250d-color-negative-film-ecn-2-120"
+    ],
+    "00671_000.jpg": [
+      "官方产品页注明，120 版 200T 由 65 mm VISION3 电影原片分装。",
+      "https://reflxlab.com/products/reflx-lab-500t-color-negative-film-120"
+    ],
+    "00434_000.jpg": [
+      "该版包装标注英格兰制造。",
+      "https://raw.githubusercontent.com/dekuNukem/Film-Packaging/master/film_packaging/lowres/00434_000.jpg"
+    ],
+    "00452_000.jpg": [
+      "该版包装标注比利时制造。",
+      "https://raw.githubusercontent.com/dekuNukem/Film-Packaging/master/film_packaging/lowres/00452_000.jpg"
+    ],
+    "00051_000.jpg": [
+      "该版包装标注德国制造。",
+      "https://raw.githubusercontent.com/dekuNukem/Film-Packaging/master/film_packaging/lowres/00051_000.jpg"
+    ],
+    "00427_000.jpg": [
+      "该版包装标注英格兰制造。",
+      "https://raw.githubusercontent.com/dekuNukem/Film-Packaging/master/film_packaging/lowres/00427_000.jpg"
+    ],
+    "00480_000.jpg": [
+      "该版包装标注加拿大制造 · Flic Film。",
+      "https://raw.githubusercontent.com/dekuNukem/Film-Packaging/master/film_packaging/lowres/00480_000.jpg"
+    ],
+    "00460_000.jpg": [
+      "该版包装标注中国制造。",
+      "https://raw.githubusercontent.com/dekuNukem/Film-Packaging/master/film_packaging/lowres/00460_000.jpg"
+    ],
+    "00503_000.jpg": [
+      "该版包装标注日本制造。",
+      "https://raw.githubusercontent.com/dekuNukem/Film-Packaging/master/film_packaging/lowres/00503_000.jpg"
+    ],
+    "00268_000.jpg": [
+      "该版包装标注欧盟制造。",
+      "https://raw.githubusercontent.com/dekuNukem/Film-Packaging/master/film_packaging/lowres/00268_000.jpg"
+    ],
+    "00184_000.jpg": [
+      "该版包装标注德国制造 · Agfa。",
+      "https://raw.githubusercontent.com/dekuNukem/Film-Packaging/master/film_packaging/lowres/00184_000.jpg"
+    ],
+    "00470_000.jpg": [
+      "该版包装标注捷克制造。",
+      "https://raw.githubusercontent.com/dekuNukem/Film-Packaging/master/film_packaging/lowres/00470_000.jpg"
+    ],
+    "00355_000.jpg": [
+      "该版包装标注比利时制造。",
+      "https://raw.githubusercontent.com/dekuNukem/Film-Packaging/master/film_packaging/lowres/00355_000.jpg"
+    ],
+    "00132_000.jpg": [
+      "该版包装标注比利时制造。",
+      "https://raw.githubusercontent.com/dekuNukem/Film-Packaging/master/film_packaging/lowres/00132_000.jpg"
+    ],
+    "00706_000.jpg": [
+      "该版包装标注美国涂布。",
+      "https://raw.githubusercontent.com/dekuNukem/Film-Packaging/master/film_packaging/lowres/00706_000.jpg"
+    ],
+    "00188_000.jpg": [
+      "该版包装标注美国涂布。",
+      "https://raw.githubusercontent.com/dekuNukem/Film-Packaging/master/film_packaging/lowres/00188_000.jpg"
+    ],
+    "00779_000.jpg": [
+      "该版包装标注中国制造。",
+      "https://raw.githubusercontent.com/dekuNukem/Film-Packaging/master/film_packaging/lowres/00779_000.jpg"
+    ],
+    "00476_000.jpg": [
+      "该版包装标注欧盟制造，中国包装。",
+      "https://raw.githubusercontent.com/dekuNukem/Film-Packaging/master/film_packaging/lowres/00476_000.jpg"
+    ],
+    "00397_000.jpg": [
+      "该版包装标注日本制造。",
+      "https://raw.githubusercontent.com/dekuNukem/Film-Packaging/master/film_packaging/lowres/00397_000.jpg"
+    ],
+    "00747_000.jpg": [
+      "该版包装标注欧洲共同体制造。",
+      "https://raw.githubusercontent.com/dekuNukem/Film-Packaging/master/film_packaging/lowres/00747_000.jpg"
+    ],
+    "00699_000.jpg": [
+      "该版包装标注欧洲经济共同体制造，匈牙利分装。",
+      "https://raw.githubusercontent.com/dekuNukem/Film-Packaging/master/film_packaging/lowres/00699_000.jpg"
+    ]
+  }
+}
