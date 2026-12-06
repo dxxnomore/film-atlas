@@ -4,7 +4,7 @@ An independent course prototype using D3.js and real Film Packaging Archive reco
 
 [Open Film Atlas](https://dxxnomore.github.io/film-atlas/)
 
-GitHub Pages serves the `docs/` directory on the `main` branch.
+GitHub Pages serves the root of the `gh-pages` branch. The source lives on `main`. To publish an update after committing changes to `docs/` on `main`, run `git push origin main` and then `git subtree push --prefix=docs origin gh-pages`. Check the Pages deployment in GitHub Actions before sharing the updated site.
 
 ## Preview
 
