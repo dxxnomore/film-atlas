@@ -1,0 +1,15 @@
+{
+  "rawScans": 1466,
+  "outerScans": 918,
+  "scopeExcluded": 96,
+  "mergedScans": 221,
+  "sheetEntries": 26,
+  "retailRollEntries": 6,
+  "entries": 633,
+  "brands": 112,
+  "countries": 24,
+  "unknownCountryEntries": 6,
+  "inferredCountryEntries": 26,
+  "unknownIsoEntries": 23,
+  "rangeIsoEntries": 4
+}
