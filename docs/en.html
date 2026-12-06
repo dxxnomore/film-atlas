@@ -5,15 +5,15 @@
 <meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="Explore photographic film by brand, format, process and ISO. Compare local prices and browse original packaging." name="description"/>
 <meta content="#f5efdf" name="theme-color"/><title>Film Atlas · Photographic Film Catalogue</title>
-<link href="assets/mark.svg" rel="icon" type="image/svg+xml"/><link href="styles.css?v=cn400" rel="stylesheet"/>
-<script defer="" src="vendor/d3.min.js"></script><script defer="" src="english.js?v=cn400"></script><script defer="" src="app.js?v=cn400"></script>
+<link href="assets/mark.svg" rel="icon" type="image/svg+xml"/><link href="styles.css?v=proof1" rel="stylesheet"/>
+<script defer="" src="vendor/d3.min.js"></script><script defer="" src="english.js?v=proof1"></script><script defer="" src="app.js?v=proof1"></script>
 <link href="./" hreflang="zh-CN" rel="alternate"/><link href="en.html" hreflang="en" rel="alternate"/>
 </head>
 <body>
 <header class="site-header">
 <a aria-label="Film Atlas home" class="wordmark" href="#"><svg aria-hidden="true" viewbox="0 0 32 32"><rect height="22" rx="2" width="26" x="3" y="5"></rect><path d="M9 5v22M23 5v22M3 12h6m-6 8h6m14-8h6m-6 8h6"></path></svg><h1>FILM ATLAS<span class="wordmark-cn">Film catalogue</span></h1></a>
 <nav aria-label="Navigation"><a href="#world">Origins</a><a href="#insights">Film finder</a><a href="#collection">Collection</a><a href="#prices">Prices</a></nav>
-<div class="header-tools"><button class="text-button about-trigger">About the data</button>
+<div class="header-tools"><button id="edition" class="text-button" type="button">Classic</button><button class="text-button about-trigger">About the data</button>
 <div aria-label="Language" class="language" role="group"><a data-lang="zh" href="./" hreflang="zh-CN" lang="zh-CN">中文</a><a aria-current="page" data-lang="en" href="en.html" hreflang="en" lang="en">EN</a></div>
 </div>
 </header>
@@ -30,7 +30,7 @@
 <div class="selection-line"><div class="active-filters" id="active-filters"><span class="muted">Choose an origin in the treemap, then a brand</span></div><span aria-live="polite" id="result-count">Loading the catalogue…</span></div>
 <section class="world-section" id="world">
 <div class="map-panel">
-<div class="section-top"><div><p class="eyebrow">01 / BRAND ORIGINS</p><h2 id="tree-title">Browse by brand origin</h2></div><button class="outline-button" hidden="" id="tree-back">All origins</button><span id="tree-hint">Select an origin to see its brands</span></div>
+<div class="section-top"><div><p class="eyebrow frame-label"><span>01</span><i aria-hidden="true"> / </i>BRAND ORIGINS</p><h2 id="tree-title">Browse by brand origin</h2></div><button class="outline-button" hidden="" id="tree-back">All origins</button><span id="tree-hint">Select an origin to see its brands</span></div>
 <div aria-label="Treemap of brand origins and brands" id="tree" role="group"></div>
 <div class="map-footer"><span id="tree-key">Area shows the number of entries</span><span id="tree-caption">Grouped by historical brand origin</span></div>
 </div>
@@ -38,7 +38,7 @@
 </section>
 <section aria-labelledby="finder-title" id="insights">
 <div class="finder-heading">
-<div><p class="eyebrow">02 / FILM FINDER</p><h2 id="finder-title">Find a film</h2></div>
+<div><p class="eyebrow frame-label"><span>02</span><i aria-hidden="true"> / </i>FILM FINDER</p><h2 id="finder-title">Find a film</h2></div>
 <div aria-label="Choose format" class="format-tabs" role="group">
 <button data-format="">All<small></small></button>
 <button data-format="135">135<small></small></button>
@@ -77,12 +77,12 @@
 <div class="sr-only" id="spec-status" role="status"></div>
 </section>
 <section class="collection-section" id="collection">
-<div class="collection-head"><div><p class="eyebrow">03 / FILM COLLECTION</p><h2>Matching films</h2><p id="collection-summary">Explore the film catalogue.</p></div><div class="collection-controls"><label class="priced-label"><input id="priced-only" type="checkbox"/> With prices</label><button class="outline-button" id="export-data">Export selection</button><label class="sort-field"><span class="sr-only">Sort films</span><select id="sort"><option value="curated">Featured</option><option value="brand">Brand A–Z</option><option value="iso">ISO, low to high</option><option value="name">Name A–Z</option></select></label></div></div>
+<div class="collection-head"><div><p class="eyebrow frame-label"><span>03</span><i aria-hidden="true"> / </i>FILM COLLECTION</p><h2>Matching films</h2><p id="collection-summary">Explore the film catalogue.</p></div><div class="collection-controls"><label class="priced-label mark-filter"><input type="checkbox" id="marked-only"><span id="mark-total" aria-live="polite"></span></label><label class="priced-label"><input id="priced-only" type="checkbox"/> With prices</label><button class="outline-button" id="export-data">Export selection</button><label class="sort-field"><span class="sr-only">Sort films</span><select id="sort"><option value="curated">Featured</option><option value="brand">Brand A–Z</option><option value="iso">ISO, low to high</option><option value="name">Name A–Z</option></select></label></div></div>
 <div class="film-grid" id="film-grid"></div><div class="load-more-wrap"><button class="outline-button" id="load-more">Show more</button><p id="page-count"></p></div>
 </section>
 <section aria-labelledby="price-title" id="prices">
 <div class="price-head">
-<div><p class="eyebrow">04 / PRICE COMPARISON</p><h2 id="price-title">Compare prices</h2></div>
+<div><p class="eyebrow frame-label"><span>04</span><i aria-hidden="true"> / </i>PRICE COMPARISON</p><h2 id="price-title">Compare prices</h2></div>
 <div class="price-pickers">
 <label>Market<select aria-label="Price market" id="market"></select></label>
 <label>Format<select aria-label="Price format" id="price-format"></select></label>
