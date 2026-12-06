@@ -69,6 +69,6 @@ The [Kodak ISO 400 example](https://dxxnomore.github.io/film-atlas/?brand=Kodak&
 
 ### Contact sheet edition
 
-The Chinese and English pages share the same filters and data. Select a package to mark it. Select the caption to open the record. “Marked only” intersects the current filters with the marked films, including for export and price comparison. Marks carry over through the language control in the same tab. They are cleared by a full reload. The Classic button restores the previous visual layout and disables the marked-only filter. The browser remembers the layout when local storage is available.
+The Chinese and English pages share the same filters and data. Select a package to mark it. Select the caption to open the record. “Marked only” intersects the current filters with the marked films, including for export and price comparison. Marks carry over through the language control in the same tab. They are cleared by a full reload. Perforated borders frame each view. The upper edge carries the step number and name, and the lower edge carries the matching frame code. The contact sheet is the only layout on the live site.
 
 The unchanged source and published trees from before this update are tagged `film-atlas-before-contact-sheet` and `pages-before-contact-sheet`. They correspond to commits `86ad652` and `80b1dde`. Restore the versioned files from the source tag in a new commit for a full rollback, then publish the matching docs subtree.
