@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Explore photographic film by brand, format, process and ISO. Compare local prices and browse original packaging." name="description"/>
+<meta content="#f5efdf" name="theme-color"/><title>Film Atlas · Photographic Film Catalogue</title>
+<link href="assets/mark.svg" rel="icon" type="image/svg+xml"/><link href="styles.css?v=bi2" rel="stylesheet"/>
+<script defer="" src="vendor/d3.min.js"></script><script defer="" src="english.js?v=bi2"></script><script defer="" src="app.js?v=bi2"></script>
+<link href="./" hreflang="zh-CN" rel="alternate"/><link href="en.html" hreflang="en" rel="alternate"/>
+</head>
+<body>
+<header class="site-header">
+<a aria-label="Film Atlas home" class="wordmark" href="#"><svg aria-hidden="true" viewbox="0 0 32 32"><rect height="22" rx="2" width="26" x="3" y="5"></rect><path d="M9 5v22M23 5v22M3 12h6m-6 8h6m14-8h6m-6 8h6"></path></svg><h1>FILM ATLAS<span class="wordmark-cn">Film catalogue</span></h1></a>
+<nav aria-label="Navigation"><a href="#world">Origins</a><a href="#insights">Film finder</a><a href="#collection">Collection</a><a href="#prices">Prices</a></nav>
+<div class="header-tools"><button class="text-button about-trigger">About the data</button>
+<div aria-label="Language" class="language" role="group"><a data-lang="zh" href="./" hreflang="zh-CN" lang="zh-CN">中文</a><a aria-current="page" data-lang="en" href="en.html" hreflang="en" lang="en">EN</a></div>
+</div>
+</header>
+<main>
+<section class="intro"><svg aria-hidden="true" id="backdrop" viewbox="0 0 1000 480"></svg>
+<div aria-live="polite" class="intro-stats"><div><strong id="stat-films">—</strong><span>Film entries</span></div><div><strong id="stat-brands">—</strong><span>Brands</span></div><div><strong id="stat-countries">—</strong><span>Brand origins</span></div><p><a href="#prices" id="price-shortcut">Compare prices</a></p></div>
+</section>
+<section aria-label="Film filters" class="filter-section">
+<div class="search-field"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg><input aria-label="Search brands or films" id="search" placeholder="Search brands or films…" type="search"/></div>
+<label class="select-field"><span>Brand</span><select aria-label="Filter by brand" id="brand-filter"><option value="">All brands</option></select></label>
+<a class="go-spec" href="#insights">Format, process &amp; ISO</a>
+<button class="reset-button" id="reset"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 10a8 8 0 1 1 0 5M4 4v6h6"></path></svg>Reset</button>
+</section>
+<div class="selection-line"><div class="active-filters" id="active-filters"><span class="muted">Choose an origin in the treemap, then a brand</span></div><span aria-live="polite" id="result-count">Loading the catalogue…</span></div>
+<section class="world-section" id="world">
+<div class="map-panel">
+<div class="section-top"><div><p class="eyebrow">01 / BRAND ORIGINS</p><h2 id="tree-title">Browse by brand origin</h2></div><button class="outline-button" hidden="" id="tree-back">All origins</button><span id="tree-hint">Select an origin to see its brands</span></div>
+<div aria-label="Treemap of brand origins and brands" id="tree" role="group"></div>
+<div class="map-footer"><span id="tree-key">Area shows the number of entries</span><span id="tree-caption">Grouped by historical brand origin</span></div>
+</div>
+<aside class="origin-panel"><div class="origin-heading"><p class="eyebrow">INDEX</p><h3 id="origin-title">Origin index</h3><p id="origin-subtitle">Explore where each brand began</p></div><div id="country-list"></div><button class="unknown-country" id="unknown-country"></button><p class="origin-footnote">A brand’s origin may differ from where its film was made.</p></aside>
+</section>
+<section aria-labelledby="finder-title" id="insights">
+<div class="finder-heading">
+<div><p class="eyebrow">02 / FILM FINDER</p><h2 id="finder-title">Find a film</h2></div>
+<div aria-label="Choose format" class="format-tabs" role="group">
+<button data-format="">All<small></small></button>
+<button data-format="135">135<small></small></button>
+<button data-format="120">120<small></small></button>
+<button data-format="4×5">4×5<small></small></button>
+<button data-format="8×10">8×10<small></small></button>
+<select aria-label="More formats" id="format-filter"></select>
+</div>
+</div>
+<div class="finder-body">
+<div class="plot-main">
+<div class="plot-intro">
+<div class="spec-pickers">
+<select aria-label="Filter by process" id="process-filter"></select>
+<select aria-label="Filter by ISO" id="iso-filter"></select>
+<button aria-label="Clear format, process and ISO" id="spec-clear" type="button">Clear</button>
+</div>
+<span class="pointer-help">Hover to see boxes and names. Click a bubble to keep your selection.</span><span class="touch-help">Tap a bubble to see films. Tap again to clear.</span>
+</div>
+<div aria-label="Select films by process and ISO" id="plot-viewport" role="region" tabindex="0">
+<table aria-label="ISO by column and process by row. Larger bubbles show more entries." id="film-bubbles"></table>
+</div>
+<div class="plot-footer">
+<span class="dot-key"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>Larger bubbles represent more entries</span>
+<span id="plot-range"></span><button aria-controls="film-bubbles" hidden="" id="expand-iso"></button>
+<span class="plot-scroll-hint" hidden="">Scroll sideways for more ISO speeds</span>
+</div>
+</div>
+<aside aria-label="Matching films" id="candidates">
+<div class="candidate-head"><div class="candidate-kicker"><span id="preview-kind"></span><span id="preview-total"></span></div>
+<h3 id="preview-spec"></h3></div>
+<div id="candidate-list"></div>
+<button id="candidate-action" type="button"></button>
+</aside>
+</div>
+<div class="sr-only" id="spec-status" role="status"></div>
+</section>
+<section class="collection-section" id="collection">
+<div class="collection-head"><div><p class="eyebrow">03 / FILM COLLECTION</p><h2>Matching films</h2><p id="collection-summary">Explore the film catalogue.</p></div><div class="collection-controls"><label class="priced-label"><input id="priced-only" type="checkbox"/> With prices</label><button class="outline-button" id="export-data">Export selection</button><label class="sort-field"><span class="sr-only">Sort films</span><select id="sort"><option value="curated">Featured</option><option value="brand">Brand A–Z</option><option value="iso">ISO, low to high</option><option value="name">Name A–Z</option></select></label></div></div>
+<div class="film-grid" id="film-grid"></div><div class="load-more-wrap"><button class="outline-button" id="load-more">Show more</button><p id="page-count"></p></div>
+</section>
+<section aria-labelledby="price-title" id="prices">
+<div class="price-head">
+<div><p class="eyebrow">04 / PRICE COMPARISON</p><h2 id="price-title">Compare prices</h2></div>
+<div class="price-pickers">
+<label>Market<select aria-label="Price market" id="market"></select></label>
+<label>Format<select aria-label="Price format" id="price-format"></select></label>
+<label>Sort<select aria-label="Sort prices" id="price-sort"><option value="low">Price, low to high</option><option value="brand">Brand A–Z</option></select></label>
+</div>
+</div>
+<details hidden="" id="my-prices"><summary>Search Taobao or add your own price</summary>
+<div id="taobao-panel">
+<div class="tb-top"><label>Film<select aria-label="Film on Taobao" id="tb-film"></select></label><a id="tb-search" rel="noreferrer" target="_blank">Find on Taobao</a></div>
+<p id="tb-note"></p>
+<form id="tb-form">
+<label>Shop<input maxlength="45" name="shop" pattern=".*\S.*" placeholder="Shop name" required=""/></label>
+<label>Total (CNY)<input inputmode="decimal" max="999999" min="0.01" name="cost" placeholder="¥" required="" step="0.01" type="number"/></label>
+<label><span id="tb-count">Rolls</span><input max="1000" min="1" name="count" required="" step="1" type="number" value="1"/></label>
+<label>Product link (optional)<input maxlength="2000" name="link" placeholder="https://" type="url"/></label>
+<button type="submit">Add price</button>
+</form>
+<p id="tb-feedback" role="status"></p><div id="tb-records"></div>
+</div>
+</details>
+<div id="price-tools">
+<div class="summary-row"><span id="market-hint"></span><span aria-live="polite" id="price-summary"></span></div>
+<div class="price-pickers">
+<label class="local-label"><input id="local-only" type="checkbox"/>Local only</label>
+<select aria-label="Listing type" id="price-modes"></select>
+<label id="pack-label"><span>Pack</span><select aria-label="Pack size" id="pack"></select></label>
+<div aria-label="Sheet film price unit" id="price-basis" role="group">
+<button type="button" value="unit">Per sheet</button><button type="button" value="box">Per box</button>
+</div>
+</div>
+</div>
+<div class="price-layout">
+<article class="scatter"><div class="legend" id="stores"></div><div class="strip-header"><b id="price-unit"></b><span>One film per column. Hover for packaging and prices.</span><div id="strip-arrows"><button aria-label="Previous films" id="price-prev">←</button><button aria-label="Next films" id="price-next">→</button></div></div>
+<div aria-label="Compare prices by film" id="price-chart" role="group"><div id="price-scale"></div><div id="strip-scroll"><div id="strip"></div></div></div><p id="plot-note"></p></article>
+<aside aria-live="polite" id="offers"></aside>
+</div>
+<div class="no-price" hidden=""><p>No prices for the selected films.</p><button class="outline-button" id="show-all-prices">Clear filters and show all prices</button></div>
+<details hidden="" id="missing-prices"><summary></summary><p></p></details>
+<div class="price-foot"><p class="source-note" id="price-note"></p><button class="outline-button" id="export-quotes">Export prices</button></div>
+</section>
+<footer><div><span class="footer-logo">FILM ATLAS</span><p>A guide to photographic film.</p></div><div><p>Scans by Film Packaging Archive contributors</p><p>Sheet film data from Analogue Wonderland and Glazer’s Camera</p><p>The catalogue includes both current and discontinued films.</p><button class="text-button about-trigger">Sources and methods</button></div><span class="edition">AN INDEPENDENT FILM INDEX<br/>Buying guide · 2026</span></footer>
+</main>
+<div class="tooltip" hidden="" id="tooltip" role="tooltip"></div>
+<dialog class="film-dialog" id="film-detail"><button aria-label="Close film details" class="dialog-close">×</button><div id="film-detail-content"></div></dialog>
+<dialog class="about-dialog" id="about-dialog"><button aria-label="Close data notes" class="dialog-close">×</button><p class="eyebrow">ABOUT THIS EDITION</p><h2>How we compiled the catalogue</h2><p>The collection includes 601 packaging records, six additional roll film entries, 15 stocks in 4×5 and 11 in 8×10. Each format counts separately. Different box sizes of the same sheet film count once.</p><div class="audit-stats" id="audit-stats"></div><h3>Scope and limitations</h3><ul><li>The catalogue excludes motion picture formats, disposable cameras, glass plates and records without an identifiable format.</li><li>We merged records by brand, standardized name, format, rated ISO and process. Similar names may still refer to the same product. Counts do not measure unique emulsions, sales or market share.</li><li>The treemap groups brands by historical origin using present-day borders. Areas include provisional assignments. Select “Unresolved” to explore brands whose origin remains unclear.</li><li>Expiry dates cannot establish when a film launched or went out of production. The archive lacks reliable dates for a timeline.</li><li>We keep the recorded process and rated ISO. C-41 alone does not distinguish colour from black and white. We did not measure film speed independently.</li><li>For each format, the bubble chart shows processes in rows and ISO speeds in columns. The size and number show the entry count. The smallest bubbles have room for a number. Expand the ISO scale to see rare speeds, ranges and missing values. The Other row groups uncommon processes. Each record retains the original process.</li></ul><h3>How to compare prices</h3><p>The chart combines brand and retail listings. For a matching film, format and pack, the representative price prioritizes the local brand store, then B&amp;H or another local retailer. Ordinary prices take priority over bulk rates. A hollow dot shows one overseas price when local data is missing. We convert prices using the <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" rel="noreferrer" target="_blank">European Central Bank</a> reference rates for 4 December 2026. Overseas prices exclude shipping and import duties. Select Local only to hide them.</p><p>The online edition checks for a country code from the host network. If unavailable, it requests one from <a href="https://country.is/" rel="noreferrer" target="_blank">Country.is</a>. This service can see your IP address. Film Atlas does not store it. Offline or if the lookup fails, the site uses your browser’s time zone when possible and otherwise defaults to the US. Choosing a market saves it on this device and stops automatic checks. Public indexes supply Taobao and Tmall listings, which may include discounts. Personal entries stay in this browser.</p><p>Columns represent films. Height shows price and colour identifies the seller. Dots move sideways to avoid overlap. The chart compares 36-exposure 135 film and 120 film by roll. For 4×5 and 8×10, it divides the box price by the sheet count. You can compare full boxes with the same sheet count. Calculations use unrounded prices. The display rounds yen to whole units and other currencies to two decimals.</p><p>These snapshots cover the US, China, Japan, the UK and Czechia. Check stock and taxes at checkout. Historical prices come from searchable B&amp;H catalogues and Johnny Martyr’s published invoices and listings. Some original PDFs may be unavailable. Historical and unavailable listings appear separately. Select a seller to check the source. The price CSV includes every market, pack and period for the filtered films and excludes personal entries.</p><h3>Data and image sources</h3><p><a href="https://github.com/dekuNukem/Film-Packaging" rel="noreferrer" target="_blank">Film Packaging Archive</a> supplied packaging data and scans. Each record credits its contributor. Archive snapshot taken 9 November 2026. Catalogue updated 6 December 2026.</p><p>For 135 and 120 film, we use retail box photographs when available. Other boxes use archive artwork or colours. Photos may show a different edition or a multipack. Film details link to the original sources.</p><p>Sheet film data and images come from <a href="https://analoguewonderland.co.uk/collections/large-format-film" rel="noreferrer" target="_blank">Analogue Wonderland</a> and <a href="https://www.glazerscamera.com/collections/sheet-film" rel="noreferrer" target="_blank">Glazer’s Camera</a>. Some products share a packaging image across sizes. See each film’s source for the exact format.</p><p>We checked brand histories, museum records, company registers, packaging and inserts. Store brands follow their retailer or distributor. Indirect evidence is marked provisional. Film stock, repackaging and manufacturing locations can vary by batch. The Big Film Database was reviewed but its manufacturer and year fields were not imported.</p><p>Packaging designs and photographs belong to their respective rights holders. We credit them here for study and archival reference. The original archive’s MIT licence covers code only.</p><p>Charts use <a href="https://d3js.org/" rel="noreferrer" target="_blank">D3.js</a>. The decorative basemap comes from <a href="https://github.com/holtzy/D3-graph-gallery/blob/master/DATA/world.geojson" rel="noreferrer" target="_blank">D3 Graph Gallery</a>.</p><a class="outline-button download-link" download="brand-origins-en.csv" href="data/brand-origins-en.csv">Download origins and sources</a> <a class="outline-button download-link" download="" href="data/films-en.csv">Download the full catalogue CSV</a></dialog>
+<div class="boot-error" hidden="" id="boot-error">The catalogue could not load. Please refresh the page.</div>
+</body></html>

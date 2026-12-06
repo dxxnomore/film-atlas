@@ -2,7 +2,9 @@
 
 An independent course prototype using D3.js and real Film Packaging Archive records. Static HTML/CSS/JavaScript, ready to host on GitHub Pages; no backend or API key is needed.
 
-[Open Film Atlas](https://dxxnomore.github.io/film-atlas/)
+[中文](https://dxxnomore.github.io/film-atlas/) · [English](https://dxxnomore.github.io/film-atlas/en.html)
+
+Both editions share the same catalogue, prices, charts and illustrations. A language switch transfers the active filters and price settings within the same tab.
 
 GitHub Pages serves the root of the `gh-pages` branch. The source lives on `main`. To publish an update after committing changes to `docs/` on `main`, run `git push origin main` and then `git subtree push --prefix=docs origin gh-pages`. Check the Pages deployment in GitHub Actions before sharing the updated site.
 

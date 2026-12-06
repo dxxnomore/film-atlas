@@ -7,7 +7,7 @@ const prices = require('./docs/data/prices.json');
 const films = require('./docs/data/films.json').films;
 const regions={US:'USD',GB:'GBP',CN:'CNY',JP:'JPY',CZ:'CZK'};
 function testEnv(fetch, offline=false) {
-  const ctx={AbortController, setTimeout,clearTimeout,fetch,window:{atlasBundle:offline},
+  const ctx={en:false,t:zh=>zh,switchingLanguage:false,AbortController, setTimeout,clearTimeout,fetch,window:{atlasBundle:offline},
     location:{protocol:'https:'},renderPrices(){},localStorage:{setItem(){},removeItem(){}},
     Intl:{DateTimeFormat:()=>({resolvedOptions:()=>({timeZone:'Asia/Shanghai'})})}};
   vm.runInNewContext(block+';this.api={quote,detectRegion,chooseMarket,hint:()=>marketHint,current}',ctx);

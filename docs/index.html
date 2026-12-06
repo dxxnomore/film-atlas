@@ -4,18 +4,20 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="探索世界各地的胶卷品牌，比较感光度、胶片规格与冲洗工艺。一个使用真实包装档案的交互式胶卷图鉴。">
   <meta name="theme-color" content="#f5efdf"><title>Film Atlas · 世界胶卷图鉴</title>
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=markets1">
-  <script src="vendor/d3.min.js" defer></script><script src="app.js?v=markets1" defer></script>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=bi2">
+  <script src="vendor/d3.min.js" defer></script><script src="app.js?v=bi2" defer></script>
+  <link rel="alternate" hreflang="zh-CN" href="./"><link rel="alternate" hreflang="en" href="en.html">
 </head>
 <body>
   <header class="site-header">
-    <a href="#" class="wordmark" aria-label="Film Atlas 首页"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="2"/><path d="M9 5v22M23 5v22M3 12h6m-6 8h6m14-8h6m-6 8h6"/></svg><span>FILM ATLAS<span class="wordmark-cn">世界胶卷图鉴</span></span></a>
+    <a href="#" class="wordmark" aria-label="Film Atlas 首页"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="2"/><path d="M9 5v22M23 5v22M3 12h6m-6 8h6m14-8h6m-6 8h6"/></svg><h1>FILM ATLAS<span class="wordmark-cn">世界胶卷图鉴</span></h1></a>
     <nav aria-label="页面导航"><a href="#world">选品牌</a><a href="#insights">挑规格</a><a href="#collection">看胶卷</a><a href="#prices">比价格</a></nav>
-    <button class="text-button about-trigger">关于数据</button>
+    <div class="header-tools"><button class="text-button about-trigger">关于数据</button>
+      <div class="language" role="group" aria-label="Language / 语言"><a data-lang="zh" href="./" lang="zh-CN" hreflang="zh-CN" aria-current="page">中文</a><a data-lang="en" href="en.html" lang="en" hreflang="en">EN</a></div>
+    </div>
   </header>
   <main>
     <section class="intro"><svg id="backdrop" viewBox="0 0 1000 480" aria-hidden="true"></svg>
-      <div><p class="eyebrow"><span class="tiny-frame" aria-hidden="true"></span> A WORLD CATALOGUE OF PHOTOGRAPHIC FILM</p><h1>世界，装进胶卷里。</h1><p class="intro-copy">从品牌到画幅，挑一款合适的胶片，<br class="mobile-break">再比较每卷或每张的价格。</p></div>
       <div class="intro-stats" aria-live="polite"><div><strong id="stat-films">—</strong><span>产品规格条目</span></div><div><strong id="stat-brands">—</strong><span>胶卷品牌</span></div><div><strong id="stat-countries">—</strong><span>品牌起源地</span></div><p><a href="#prices" id="price-shortcut">查看胶片价格</a></p></div>
     </section>
     <section class="filter-section" aria-label="胶卷筛选">
