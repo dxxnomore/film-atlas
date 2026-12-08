@@ -46,38 +46,29 @@ const processGroup=p=>groups.includes(p)?p:'其他';
 const isoKey=f=>f.iso==null?'unknown':f.iso===f.isoMax?String(f.iso):`${f.iso}–${f.isoMax}`;
 const state={country:'',brand:'',format:'',process:'',iso:'',search:'',sort:'curated',limit:24,markedOnly:false,priced:false};
 let dataset,world,films=[],filtered=[],prices,priceIndex,chosenId='';
-const scanURL=f=>window.atlasBundle?.scans[f.image] || 'assets/scans/'+encodeURIComponent(f.image);
 let boxes={};
 function setPack(img,f){
   const b=boxes[f.id],name=f.brand+' '+f.name+' · '+f.format;
-  if(!b){img.src=scanURL(f);return}
-  if(b.file){
-    img.src=window.atlasBundle?.photos[b.file]||'assets/boxes/'+b.file;
-    img.alt=name+t(' 包装参考图',' packaging photo');
-    if(b.shop==='Reformed'&&!['400','Fujichrome Provia 100F'].includes(f.name))img.classList.add('studio-box');
-    return;
+  const bundle=window.atlasBundle;
+  const candidates=[];
+  if(b?.file) candidates.push([bundle?.photos?.[b.file]||'assets/boxes/'+encodeURIComponent(b.file),true]);
+  if(f.image) candidates.push([bundle?.scans?.[f.image]||'assets/scans/'+encodeURIComponent(f.image),!!f.imageSource]);
+  if(f.imageSource && !bundle) candidates.push([f.imageSource,true]);
+  function loadNext(){
+    const next=candidates.shift();
+    if(!next){
+      img.removeAttribute('src');
+      img.hidden=true;
+      const fallback=img.parentElement?.querySelector('.scan-fallback');
+      if(fallback)fallback.hidden=false;
+      return;
+    }
+    const [src,photo]=next;
+    img.alt=name+(photo?t(' 包装照片',' packaging photo'):t(' 原始包装扫描',' original packaging scan'));
+    img.addEventListener('error',loadNext,{once:true});
+    img.src=src;
   }
-  // Fold a selected region of the archived artwork into a stylized carton.
-  const wide=f.format==='120',w=wide?173:139,h=wide?72:99,d=wide?26:38;
-  const left=(220-w-d)/2,top=(151-h)/2+5,ink='rgb('+b.color+')';
-  let front='';
-  if(b.face){
-    const [x,y,a,c]=b.face;
-    const artH=Math.min(h-31,Math.max(h*.32,w/b.ratio));
-    const width=b.turn?artH:w,height=b.turn?w:artH;
-    front='<g transform="translate(0 '+((h-31-artH)/2)+') '+(b.turn?'translate(0 '+artH+') rotate(-90)':'')+'"><svg width="'+width+'" height="'+height+'" overflow="hidden" viewBox="'+[x,y,a,c].join(' ')+'" preserveAspectRatio="none"><image width="100" height="100" preserveAspectRatio="none" href="'+scanURL(f)+'"/></svg></g>';
-  }
-  const band=b.face?h-31:Math.round(h/2)-17;
-  front+='<rect y="'+band+'" width="'+w+'" height="31" fill="#fff7e7"/><text x="7" y="'+(band+12)+'" font-size="10" fill="#4a3a2b" font-weight="bold">'+esc(f.brand.slice(0,22))+'</text><text x="7" y="'+(band+26)+'" font-size="11" fill="#2c241c">'+esc(f.name.slice(0,wide?27:21))+'</text>';
-  const title=name+t(' 盒装示意',' Box illustration');
-  img.outerHTML=`<svg class="pack-art" viewBox="0 0 220 151" role="img" aria-label="${esc(title)}" xmlns="http://www.w3.org/2000/svg">
-    <g transform="translate(${left} ${top}) skewY(5)" font-family="Arial,sans-serif" fill="${ink}">
-      <path d="M0 0L${d} -22h${w}l-${d} 22Z"/><path d="M0 0L${d} -22h${w}l-${d} 22Z" fill="white" opacity=".28"/>
-      <g transform="translate(${w} 0) skewY(${-Math.atan(22/d)*180/Math.PI})">
-        <rect width="${d}" height="${h}"/><rect width="${d}" height="${h}" fill="black" opacity=".28"/>
-        <g text-anchor="middle" fill="white" font-size="10"><text x="${d/2}" y="17">${f.format}</text><text x="${d/2}" y="${h-22}" font-size="8">ISO</text><text x="${d/2}" y="${h-10}">${esc(f.isoLabel.slice(0,4))}</text></g>
-      </g><rect width="${w}" height="${h}"/>${front}<rect width="${w}" height="${h}" fill="none" stroke="#000" stroke-opacity=".14"/>
-    </g></svg>`;
+  loadNext();
 }
 const originName=c=>countries[c]?.name||t('起源地待考','Unresolved');
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -592,7 +583,7 @@ function renderCollection(){
       const card=template.content.firstElementChild;
       card.querySelector('.scan-frame').onclick=e=>markFrame(f,e.currentTarget);
       card.querySelector('.card-body').onclick=()=>openFilm(f);
-      setPack(card.querySelector('img'),f);attachImageFallbacks(card);
+      setPack(card.querySelector('img'),f);
       return card;
     })
   );
@@ -618,12 +609,12 @@ function renderCollection(){
   $('#page-count').textContent=en ? ordered.length?`Showing ${page.length} of ${ordered.length}`:'' : ordered.length?`已展示 ${page.length} / ${ordered.length} 条`:'';
 }
 
-function attachImageFallbacks(root){root.querySelectorAll('img').forEach(img=>img.addEventListener('error',()=>{img.hidden=true;const fallback=img.parentElement.querySelector('.scan-fallback');if(fallback)fallback.hidden=false;},{once:true}));}
 function openFilm(f){
   if(!f)return;hideTip();const geo=dataset.origins[f.brand];
   const fields=[[t('品牌','Brand'),f.brand],[t('胶片规格','Format'),f.format==='135'?'135 / 35mm':f.format],[t('标注 ISO','Rated ISO'),f.isoLabel],[t('冲洗工艺','Process'),f.process==='BW'?t('黑白冲洗（BW）','Black & white (B&W)'):f.process],[t('品牌起源地','Brand origin'),f.country+(f.originStatus===t('推定','Provisional')?t('（推定）',' (provisional)'):'')],f.retail?[t('胶片类型','Film type'),t('卷装胶片 · 新增规格','Roll film · additional entry')]:f.sheet?[t('胶片类型','Film type'),t('大画幅页片（英寸）','Sheet film (inches)')]:[t('合并的包装记录','Packaging records'),`${f.archiveIds.length}${en?'':' 条'}`]];
-  $('#film-detail-content').innerHTML=`<div class="detail-image"><img alt="${esc(f.brand)} ${esc(f.name)}${t(" 包装"," packaging")}"><span class="scan-fallback" hidden>${esc(f.brand)}<br>${esc(f.name)}</span></div><div class="detail-brand">${esc(f.brand)}</div><h2>${esc(f.name)}</h2><div class="detail-specs">${fields.map(([l,v])=>`<div class="detail-spec"><span>${esc(l)}</span>${esc(v)}</div>`).join('')}</div><p class="detail-description">${esc(geo?.note || t('按品牌的历史起源地归组，具体批次的制造地点请参见原包装。','Grouped by historical brand origin. Check the original box for the manufacturing location of this batch.'))}</p>${f.editionNote?'<p class="detail-description">'+esc(f.editionNote)+'</p>':''}${f.names.length>1?`<p class="detail-description">${t("合并名称：","Also listed as ")}${f.names.map(esc).join(' / ')}</p>`:''}${f.notes?`<p class="detail-description">${t("档案备注：","Archive note · ")}${esc(f.notes)}</p>`:''}<p class="detail-description">${f.retail?t('产品资料与包装图来自 ','Product and image from ')+esc(f.author):f.sheet?t('页片规格与包装图来自 ','Sheet film data and image from ')+esc(f.author):t('包装扫描来自 ','Packaging scan by ')+esc(f.author)+' / Film Packaging Archive'}<br>${t("收录资料仅供参考，在售情况以商店为准。","Check the store for current availability.")}</p><div class="detail-links">${(f.sheet||f.retail)?`<a href="${esc(f.source)}" target="_blank" rel="noreferrer">${t("查看商品与包装来源","Product and packaging")}</a>`:`<a href="https://fp-archive.com/film_packaging/lowres/${encodeURIComponent(f.image)}" target="_blank" rel="noreferrer">${t("查看来源扫描","Original scan")}</a>`}${geo?`<a href="${esc(geo.source)}" target="_blank" rel="noreferrer">${f.countryCode==='UN'?t('查看现有线索','Available evidence'):t('品牌起源参考','Origin source')}</a>`:''}</div><div class="detail-actions"><button class="outline-button" id="detail-brand-filter">${t("只看这个品牌","Filter by brand")}</button>${f.iso!=null?'<button class="outline-button" id="detail-iso-filter">'+t('查找相同标注 ISO','Find the same ISO')+'</button>':''}</div>`;
-  for (const [url,title] of [[geo?.extra,t('补充资料','Additional source')],[f.editionSource,t('查看该版依据','Edition source')]]) {
+  if(f.jan)fields.push([t('日本商品条码（JAN）','Japanese barcode (JAN)'),f.jan]);
+  $('#film-detail-content').innerHTML=`<div class="detail-image"><img alt="${esc(f.brand)} ${esc(f.name)}${t(" 包装"," packaging")}"><span class="scan-fallback" hidden>${esc(f.brand)}<br>${esc(f.name)}</span></div><div class="detail-brand">${esc(f.brand)}</div><h2>${esc(f.name)}</h2><div class="detail-specs">${fields.map(([l,v])=>`<div class="detail-spec"><span>${esc(l)}</span>${esc(v)}</div>`).join('')}</div><p class="detail-description">${esc(geo?.note || t('按品牌的历史起源地归组，具体批次的制造地点请参见原包装。','Grouped by historical brand origin. Check the original box for the manufacturing location of this batch.'))}</p>${f.editionNote?'<p class="detail-description">'+esc(f.editionNote)+'</p>':''}${f.names.length>1?`<p class="detail-description">${t("合并名称：","Also listed as ")}${f.names.map(esc).join(' / ')}</p>`:''}${f.notes?`<p class="detail-description">${t("档案备注：","Archive note · ")}${esc(f.notes)}</p>`:''}<p class="detail-description">${f.supplement?t('产品规格来源：','Specification source · ')+esc(f.author):f.retail?t('产品资料与包装图来自 ','Product and image from ')+esc(f.author):f.sheet?t('页片规格与包装图来自 ','Sheet film data and image from ')+esc(f.author):t('包装扫描来自 ','Packaging scan by ')+esc(f.author)+' / Film Packaging Archive'}<br>${t("收录资料仅供参考，在售情况以商店为准。","Check the store for current availability.")}</p><div class="detail-links">${(f.supplement||f.sheet||f.retail)?`<a href="${esc(f.source)}" target="_blank" rel="noreferrer">${(f.supplement?t("查看产品规格来源","Specification source"):t("查看商品与包装来源","Product and packaging"))}</a>`:`<a href="https://fp-archive.com/film_packaging/lowres/${encodeURIComponent(f.image)}" target="_blank" rel="noreferrer">${t("查看来源扫描","Original scan")}</a>`}${geo?`<a href="${esc(geo.source)}" target="_blank" rel="noreferrer">${f.countryCode==='UN'?t('查看现有线索','Available evidence'):t('品牌起源参考','Origin source')}</a>`:''}</div><div class="detail-actions"><button class="outline-button" id="detail-brand-filter">${t("只看这个品牌","Filter by brand")}</button>${f.iso!=null?'<button class="outline-button" id="detail-iso-filter">'+t('查找相同标注 ISO','Find the same ISO')+'</button>':''}</div>`;
+  for (const [url,title] of [[geo?.extra,t('补充资料','Additional source')],[f.editionSource,f.supplement?t('交叉参考','Cross-reference'):t('查看该版依据','Edition source')],[f.photoSource,t('包装照片来源','Packaging photo source')]]) {
     if(!url) continue;
     const ref=document.createElement('a');
     ref.href=url;
@@ -634,9 +625,9 @@ function openFilm(f){
   }
   setPack($('.detail-image img'),f);
   const box=boxes[f.id];
-  if(box){
+  if(box?.file){
     const credit=document.createElement('p');credit.className='detail-description';
-    credit.innerHTML=box.file?'<a href="'+esc(box.url)+t('" target="_blank" rel="noreferrer">包装参考图 · ','" target="_blank" rel="noreferrer">packaging photo · ')+esc(prices.shops[box.shop])+' ↗'+'</a>'+t('（',' (')+box.qty+t(' 卷装商品图，购买数量见报价）','-pack photo. Check quantities in the listing.)'):t('盒装示意 · ','Box illustration · ')+(box.face?t('使用原包装扫描局部，侧面为示意。','Based on a packaging scan with illustrated sides.'):t('依据档案配色与型号绘制，非原包装实拍。','Illustration based on the archived colours and film name.'));
+    credit.innerHTML='<a href="'+esc(box.url)+t('" target="_blank" rel="noreferrer">包装参考图 · ','" target="_blank" rel="noreferrer">Packaging photo · ')+esc(prices.shops[box.shop]||box.shop)+'</a>'+t('（',' (')+box.qty+t(' 卷装商品图）','-pack photo)');
     $('.detail-links').before(credit);
   }
   const actions=$('#film-detail-content .detail-actions');
@@ -650,14 +641,13 @@ function openFilm(f){
     const link=document.createElement('a');link.href=taobaoURL(f);link.target='_blank';link.rel='noreferrer';link.textContent=t('淘宝查同款','Find on Taobao');
     $('.detail-links').append(link);
   }
-  attachImageFallbacks($('#film-detail-content'));
   $('#detail-brand-filter').addEventListener('click',()=>{state.brand=f.brand;state.country='';state.limit=24;$('#film-detail').close();render();$('#world').scrollIntoView({behavior:motionPreference.matches?'instant':'smooth'});});
   $('#detail-iso-filter')?.addEventListener('click',()=>{state.iso=isoKey(f);state.limit=24;$('#film-detail').close();render();$('#insights').scrollIntoView({behavior:motionPreference.matches?'instant':'smooth'});});
   if(!$('#film-detail').open)$('#film-detail').showModal();
   $('#film-detail').scrollTop=0;
 }
 
-function exportCurrent(){const cols=['brand','name','format','isoLabel','process','country','countryCode','source','originStatus','originSource','editionNote','editionSource'];const encode=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv='\ufeff'+[cols.join(','),...filtered.map(f=>cols.map(c=>encode(f[c])).join(','))].join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));const a=document.createElement('a');a.href=url;a.download='film-atlas-selection.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);}
+function exportCurrent(){const cols=['brand','name','format','isoLabel','process','country','countryCode','source','originStatus','originSource','editionNote','editionSource','jan','photoSource'];const encode=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv='\ufeff'+[cols.join(','),...filtered.map(f=>cols.map(c=>encode(f[c])).join(','))].join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));const a=document.createElement('a');a.href=url;a.download='film-atlas-selection.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);}
 
 const storeColors={TB:'#b54e20',Cine:'#9b4325',Lomo:'#355b78',Ilford:'#266456',Foma:'#774862',BC:'#435043',FPP:'#9c492a',Reformed:'#256760',Unique:'#615381',Glazers:'#385579',Brooklyn:'#b37420',Picture:'#836148',BH:'#546827',Free:'#863956',SP:'#326b81',Ad:'#78572a',AW:'#943966',Para:'#23615d'};
 const priceModes={official:t('官网标价','Official price'),manual:t('个人录入','Personal'),listed:t('店铺标价','Retail price'),current:t('当前报价','Current prices'),out:t('缺货标价','Out of stock'),history:t('历史价格','Historical prices')};
@@ -975,7 +965,7 @@ function renderPrices(){
 (async()=>{try{
   if(window.atlasBundle)({dataset,world,prices,boxes}=window.atlasBundle);
   else [dataset,world,prices,boxes]=await Promise.all(['films.json','world.geojson','prices.json','boxes.json'].map(async file=>{
-    const r=await fetch('data/'+file+'?v=cn400');if(!r.ok)throw Error(file);return r.json();
+    const r=await fetch('data/'+file+'?v=archive-supplement');if(!r.ok)throw Error(file);return r.json();
   }));
   films=dataset.films;
   for(const f of films){

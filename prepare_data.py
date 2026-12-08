@@ -95,29 +95,45 @@ for roll in rolls:
     geo=origins[roll['brand']]
     films.append(dict(roll, names=[roll['name']],isoMax=roll['iso'],isoLabel=str(roll['iso']),
                       country=geo['country'],countryCode=geo['code'],archiveIds=[]))
+# Verified product formats are referenced individually, including entries without a photograph.
+supplements = json.loads((ROOT/'raw/catalogue-supplement.json').read_text())
+def specification(film):
+    name = re.sub(r'[^a-z0-9]', '', film['name'].casefold())
+    return film['brand'], name, film['format'], film['iso'], film['process']
+
+known = {specification(film) for film in films}
+for spec in supplements:
+    key = specification(spec)
+    assert key not in known, key
+    known.add(key)
+    geo = origins[spec['brand']]
+    ident = hashlib.sha1(('specification|' + '|'.join(map(str, key))).encode()).hexdigest()[:12]
+    films.append(dict(spec, id=ident, names=[spec['name']], isoMax=spec['iso'],
+                      isoLabel=str(spec['iso']), country=geo['country'], countryCode=geo['code'],
+                      archiveIds=[], supplement=True, sheet=spec['format'] in ('4×5','8×10')))
 brands=sorted({p['brand'] for p in films})
 status_labels = {'high': '有据可查', 'medium': '推定', 'low': '待考'}
 for film in films:
     record = origins[film['brand']]
     film['originStatus'] = status_labels[record.get('confidence', 'high')]
     film['originSource'] = record['source']
-    if film['image'] in review['editions']:
+    if film.get('image') in review['editions']:
         film['editionNote'], film['editionSource'] = review['editions'][film['image']]
 
 stats=dict(rawScans=len(rows),outerScans=len(outside),scopeExcluded=scope_removed,
-    mergedScans=len(outside)-scope_removed-archive_count,sheetEntries=len(sheets),retailRollEntries=len(rolls),entries=len(films),brands=len(brands),
+    mergedScans=len(outside)-scope_removed-archive_count,sheetEntries=len(sheets),retailRollEntries=len(rolls),verifiedSupplements=len(supplements),entries=len(films),brands=len(brands),
     countries=len({p['countryCode'] for p in films if p['countryCode']!='UN'}),
     unknownCountryEntries=sum(p['countryCode']=='UN' for p in films),
     inferredCountryEntries=sum(p['originStatus']=='推定' for p in films),
     unknownIsoEntries=sum(p['iso'] is None for p in films),
     rangeIsoEntries=sum(p['iso'] is not None and p['iso']!=p['isoMax'] for p in films))
-data=dict(films=films,origins=origins,stats=stats,snapshot='2026-12-06',
+data=dict(films=films,origins=origins,stats=stats,snapshot='2026-12-09',
     sourceSnapshot='2026-11-09',
     unit='品牌、规范化产品名、规格、标注 ISO 和冲洗工艺相同的记录合并为一个产品规格条目。')
 (ROOT/'docs/data/films.json').write_text(json.dumps(data,ensure_ascii=False,separators=(',',':')))
 (ROOT/'docs/data/data-audit.json').write_text(json.dumps(stats,ensure_ascii=False,indent=2))
 with (ROOT/'docs/data/films.csv').open('w') as f:
-    cols=['id','brand','name','format','isoLabel','process','country','countryCode','source','originStatus','originSource','editionNote','editionSource']
+    cols=['id','brand','name','format','isoLabel','process','country','countryCode','source','originStatus','originSource','editionNote','editionSource','jan','photoSource']
     writer=csv.DictWriter(f,fieldnames=cols,lineterminator=chr(10),extrasaction='ignore'); writer.writeheader();writer.writerows(films)
 print(json.dumps(stats,ensure_ascii=False,indent=2))
 
@@ -127,7 +143,7 @@ with (ROOT/'docs/data/brand-origins.csv').open('w',encoding='utf-8-sig',newline=
     for brand in brands:
         group = [f for f in films if f['brand']==brand]
         record = origins[brand]
-        archive = next((f['image'] for f in group if not f.get('sheet')), None)
+        archive = next((f['image'] for f in group if f['archiveIds']), None)
         link = 'https://fp-archive.com/film_packaging/lowres/'+archive if archive else group[0]['source']
         writer.writerow([brand,len(group),record['country'],record['code'],group[0]['originStatus'],
                          record['note'],record['source'],record.get('extra',''),link,

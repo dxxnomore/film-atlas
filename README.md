@@ -14,13 +14,13 @@ Serve `docs/` with a static HTTP server. The site uses local data, D3, map geome
 
 ## Data
 
-Run `python3 prepare_data.py` to regenerate the dataset from `raw/packaging.csv`, `raw/sheet-films.json` `raw/retail-rolls.json` and `raw/origin-review.json`. The code merges matching product/specification records, retains unknown values and original archive IDs, preserves ISO ranges, and keeps raw process labels. Brand origins are a separate manually curated reference table; they do not assert the manufacture location of any product. See the in-app data explanation for scope and limitations.
+Run `python3 prepare_data.py` to regenerate the dataset from `raw/packaging.csv`, `raw/sheet-films.json`, `raw/retail-rolls.json`, `raw/origin-review.json` and `raw/catalogue-supplement.json`. The code merges matching product/specification records, retains unknown values and original archive IDs, preserves ISO ranges, and keeps raw process labels. Brand origins are a separate manually curated reference table; they do not assert the manufacture location of any product. See the in-app data explanation for scope and limitations.
 
-The 633 catalogue entries cover 112 brands, 19 formats and 24 countries and territories. Of 164 previously unresolved entries, 132 have documented assignments, 26 have provisional assignments and 6 remain unresolved. Provisional records are flagged in the treemap, film details and exports. The unresolved index lists the remaining brands. See `docs/data/brand-origins.csv` for evidence `raw/retail-rolls.json` and `raw/origin-review.json` for the brand review and edition-specific notes.
+The 690 catalogue entries cover 112 brands, 19 formats and 24 countries and territories. Of 164 previously unresolved entries, 132 have documented assignments, 26 have provisional assignments and 6 remain unresolved. Provisional records are flagged in the treemap, film details and exports. The unresolved index lists the remaining brands. See `docs/data/brand-origins.csv` for evidence `raw/retail-rolls.json` and `raw/origin-review.json` for the brand review and edition-specific notes.
 
 Source data and educational packaging scans: https://github.com/dekuNukem/Film-Packaging — dekuNukem and contributors. Source snapshot 2026-11-09, retrieved 2026-11-25. Packaging and image rights belong to the respective rights holders; the source archive MIT license applies to non-image code only. Contributor attribution appears in each film detail.
 
-The Big Film Database was evaluated but is not joined into this release. No current-production or historical-release timeline is claimed.
+The December 9 supplement documents 57 additional product formats in `raw/catalogue-supplement.json`, including six Fujifilm sheet-film SKUs with JAN codes. Candidate models were checked using The Big Film Database, Photographic Film Index and Every Film Ever. Manufacturer specifications take precedence when catalogues disagree. The catalogue does not assert continuous production or current stock. The DX file is a reference and is not bulk-imported. DX Database and Every Film Ever use CC BY-SA 4.0. Each supplemented specification has its own source link.
 
 D3: https://d3js.org/ (ISC license included). Basemap: https://github.com/holtzy/D3-graph-gallery/blob/master/DATA/world.geojson . Historical origins are placed using contemporary geography; the map is illustrative and is not a map of factory sites or historical borders.
 
@@ -46,15 +46,15 @@ Hover or keyboard focus previews packaging and names. Click or press Enter to pi
 
 ## Sheet film supplement
 
-The catalogue now contains 633 entries across 19 formats. It includes 601 archive entries and six additional retail roll formats. The supplement adds 15 four-by-five and 11 eight-by-ten entries for ILFORD, Kodak and Foma. Each record has a retail product reference, a product photo URL and an attribution. Sources include Analogue Wonderland and Glazer’s Camera. The ILFORD sheet film catalogue is at https://www.ilfordphoto.com/black-white-film/sheet-film . Some listings share representative packaging across sizes. Consult the format field and the product link for size. The product photographs remain the property of their respective owners.
+The catalogue now contains 690 entries across 19 formats. It includes 601 archive entries and six additional retail roll formats. The original retail supplement added 15 four-by-five and 11 eight-by-ten entries for ILFORD, Kodak and Foma. Each record has a retail product reference, a product photo URL and an attribution. Sources include Analogue Wonderland and Glazer’s Camera. The ILFORD sheet film catalogue is at https://www.ilfordphoto.com/black-white-film/sheet-film . Some listings share representative packaging across sizes. Consult the format field and the product link for size. The product photographs remain the property of their respective owners.
 
-The supplement is separate from the packaging archive statistics. The price comparison covers all 26 sheet entries. One has only unavailable prices in this snapshot.
+The supplement is separate from the packaging archive statistics. The price comparison covers all 26 original retail supplement entries. One has only unavailable prices in this snapshot.
 
 ## Model comparison and cartons
 
 Each column is a filtered stock. Points are individual retailer records. Horizontal displacement within a column prevents collisions. Vertical position uses exact unit price or the selected whole-box price. The default normalizes multipacks and quantity discounts by roll. The single-roll filter removes them. The film label selects its offer list, and each point links to its source.
 
-The 479 original roll entries use 96 retailer packaging references and 383 explicitly labelled carton illustrations. The latter project archive artwork or use a colour and text approximation. The side panels are illustrative. See docs/data/boxes.json for source links, image references and normalized artwork regions by stable ID. Carton photos can show a different pack count from individual quotes. All original scans are preserved. The photographs belong to the respective rights holders.
+Packaging uses the available retailer or manufacturer box photograph, then the original flat archive scan. The application does not reconstruct cartons from archive artwork. A supplementary specification without a verified packaging image shows the film name. Photo and specification sources are credited separately.
 
 ## Brand and regional prices
 
