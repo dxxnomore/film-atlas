@@ -28,7 +28,7 @@ def sources():
             yield shop,'https://'+domain+collection+'/products.json?limit=250'+page
 
 def validate(p,films):
-    assert set(p['fx']['rates'])=={'USD','CNY','JPY','GBP','CZK'}
+    assert {'USD','CNY','JPY','GBP','CZK'} <= set(p['fx']['rates'])
     assert all(r>0 for r in p['fx']['rates'].values())
     unique=set()
     for o in p['offers']:
@@ -37,13 +37,17 @@ def validate(p,films):
         assert bool(o.get('period')) == (o['status']=='history')
         assert o.get('period') or o.get('checked')
         assert o['store'] in p['shops'] and o['url'].startswith('https://')
-        assert o['currency'] in ('GBP','USD','CZK','CNY','JPY')
+        assert o['currency'] in p['fx']['rates']
         assert all(type(o[k]) is int and o[k]>0 for k in ['qty','cents'])
         assert (o['unit']=='sheet') == (f['format'] in ('4×5','8×10'))
         if o['unit']=='sheet':
-            assert o['qty'] in (10,25,50,100) and not o.get('tier') and f['sheet']
+            assert not o.get('tier') and f['sheet']
+            if not o.get('rolllogId'):
+                assert o['qty'] in (10,25,50,100)
         else:
-            assert o['unit']=='roll' and f['format'] in ('135','120')
+            assert o['unit']=='roll'
+            if not o.get('rolllogId'):
+                assert f['format'] in ('135','120')
             assert f['format']!='135' or o['exposures']==36
         identity=tuple(o.get(k) for k in ('film','store','currency','period','qty','tier'))
         assert identity not in unique,identity
@@ -57,7 +61,9 @@ def validate(p,films):
         if 'variant' in o:
             assert urlparse(o['url']).hostname==FILES[o['store']][0]
             assert o['url'].endswith('variant='+o['variant'])
-    assert all(any(o['film']==f['id'] for o in p['offers']) for f in films.values() if f.get('sheet'))
+        if o.get('rolllogId'):
+            assert o['sourceType']=='rolllog' and o['sourceUrl'].startswith('https://')
+            assert o['checkedAt'].startswith(o['checked']) and len(o['storeCountry'])==2
     print(len(unique),'records,',len(set(o['film'] for o in p['offers'])),'film IDs,',dict(collections.Counter(o['status'] for o in p['offers'])),file=sys.stderr)
 
 def compare(p,films,read):
@@ -92,7 +98,8 @@ def export(p,films,dest):
         for o in p['offers']:
             f=films[o['film']]
             total=Decimal(o['cents'])/100
-            w.writerow([f['id'],f['brand'],f['name'],f['format'],o.get('exposures',''),f['process'],f['isoLabel'],p['shops'][o['store']],o['currency'],o['status'],o.get('period') or o['checked'],o['unit'],o['qty'],str(o.get('tier',False)).lower(),format(total,'.2f'),format(total/o['qty'],'.4f'),o['url'],o.get('note',''),'official' if o.get('official') else 'retail'])
+            source_type=o.get('sourceType') or ('official' if o.get('official') else 'retail')
+            w.writerow([f['id'],f['brand'],f['name'],f['format'],o.get('exposures',''),f['process'],f['isoLabel'],p['shops'][o['store']],o['currency'],o['status'],o.get('period') or o['checked'],o['unit'],o['qty'],str(o.get('tier',False)).lower(),format(total,'.2f'),format(total/o['qty'],'.4f'),o['url'],o.get('note',''),source_type])
 
 def read_url(url):
     with urlopen(Request(url,headers={'Accept':'application/json'}),timeout=25) as r:

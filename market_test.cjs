@@ -5,7 +5,7 @@ const app = fs.readFileSync(__dirname+'/docs/app.js','utf8');
 const block = app.slice(app.indexOf('const priceModes='),app.indexOf('const localKey='));
 const prices = require('./docs/data/prices.json');
 const films = require('./docs/data/films.json').films;
-const regions={US:'USD',GB:'GBP',CN:'CNY',JP:'JPY',CZ:'CZK'};
+const regions={US:'USD',GB:'GBP',CN:'CNY',JP:'JPY',CZ:'CZK',DE:'EUR',CA:'CAD'};
 function testEnv(fetch, offline=false) {
   const ctx={en:false,t:zh=>zh,switchingLanguage:false,AbortController, setTimeout,clearTimeout,fetch,window:{atlasBundle:offline},
     location:{protocol:'https:'},renderPrices(){},localStorage:{setItem(){},removeItem(){}},
@@ -55,5 +55,5 @@ function testEnv(fetch, offline=false) {
   assert(local135.flatMap(china).length>=10);
   assert(kodak.filter(f=>f.format==='120'&&china(f).length).length>=2);
   console.log('Kodak ISO 400 China',local135.map(f=>[f.name,china(f).length]));
-  console.log('Five IP markets, secondary lookup, manual override, offline fallback and ILFORD coverage passed.');
+  console.log('Seven IP markets, secondary lookup, manual override, offline fallback and ILFORD coverage passed.');
 })().catch(e=>{console.error(e);process.exitCode=1});
