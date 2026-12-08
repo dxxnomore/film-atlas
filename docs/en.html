@@ -6,8 +6,11 @@
 <meta content="Explore photographic film by brand, format, process and ISO. Compare local prices and browse original packaging." name="description"/>
 <meta content="#f5efdf" name="theme-color"/><title>Film Atlas · Photographic Film Catalogue</title>
 <link href="assets/mark.svg" rel="icon" type="image/svg+xml"/><link href="styles.css?v=archive-supplement" rel="stylesheet"/>
-<script defer="" src="vendor/d3.min.js"></script><script defer="" src="english.js?v=archive-supplement"></script><script defer="" src="app.js?v=rolllog-20261209"></script>
+<script defer="" src="vendor/d3.min.js"></script><script defer="" src="english.js?v=archive-supplement"></script><script defer="" src="app.js?v=home-carousel"></script>
 <link href="./" hreflang="zh-CN" rel="alternate"/><link href="en.html" hreflang="en" rel="alternate"/>
+  <link rel="stylesheet" href="home-carousel/home.css">
+  <script type="importmap">{"imports":{"three":"./home-carousel/vendor/three.module.js"}}</script>
+  <script type="module" src="home-carousel/preview.js"></script>
 </head>
 <body>
 <header class="site-header">
@@ -18,6 +21,13 @@
 </div>
 </header>
 <main>
+<section class="archive-cartridge" aria-label="Film box carousel">
+  <div class="archive-cartridge-copy"><h2>Kodak Ektacolor Pro 400</h2></div>
+  <div class="archive-cartridge-stage">
+    <canvas tabindex="0" aria-label="Film box carousel" aria-description="Press Space to play or pause. Use the arrow keys to browse."></canvas>
+    <img class="archive-cartridge-fallback" src="assets/boxes/5ab58cf962b1.jpg" alt="Kodak Ektacolor Pro 400">
+  </div>
+</section>
 <section class="intro"><svg aria-hidden="true" id="backdrop" viewbox="0 0 1000 480"></svg>
 <div aria-live="polite" class="intro-stats"><div><strong id="stat-films">—</strong><span>Film entries</span></div><div><strong id="stat-brands">—</strong><span>Brands</span></div><div><strong id="stat-countries">—</strong><span>Brand origins</span></div><p><a href="#prices" id="price-shortcut">Compare prices</a></p></div>
 </section>
@@ -27,15 +37,15 @@
 <a class="go-spec" href="#insights">Format, process &amp; ISO</a>
 <button class="reset-button" id="reset"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 10a8 8 0 1 1 0 5M4 4v6h6"></path></svg>Reset</button>
 </section>
-<div class="selection-line"><div class="active-filters" id="active-filters"><span class="muted">Choose an origin in the treemap, then a brand</span></div><span aria-live="polite" id="result-count">Loading the catalogue…</span></div>
+<div class="selection-line"><div class="active-filters" id="active-filters"></div><span aria-live="polite" id="result-count">Loading the catalogue…</span></div>
 <section class="world-section" id="world">
       <div class="film-rail rail-top"><i></i><span class="edge-title"><b>01</b> <em aria-hidden="true">▸</em> BRAND ORIGINS</span><i></i><i class="edge-ticks" aria-hidden="true"></i><i></i></div>
 <div class="map-panel">
-<div class="section-top"><div><h2 id="tree-title">Browse by brand origin</h2></div><button class="outline-button" hidden="" id="tree-back">All origins</button><span id="tree-hint">Select an origin to see its brands</span></div>
+<div class="section-top"><div><h2 id="tree-title">Browse by brand origin</h2></div><button class="outline-button" hidden="" id="tree-back">All origins</button></div>
 <div aria-label="Treemap of brand origins and brands" id="tree" role="group"></div>
 <div class="map-footer"><span id="tree-key">Area shows the number of entries</span><span id="tree-caption">Grouped by historical brand origin</span></div>
 </div>
-<aside class="origin-panel"><div class="origin-heading"><p class="eyebrow">INDEX</p><h3 id="origin-title">Origin index</h3><p id="origin-subtitle">Explore where each brand began</p></div><div id="country-list"></div><button class="unknown-country" id="unknown-country"></button><p class="origin-footnote">A brand’s origin may differ from where its film was made.</p></aside>
+<aside class="origin-panel"><div class="origin-heading"><h3 id="origin-title">Origin index</h3><p id="origin-subtitle" hidden></p></div><div id="country-list"></div><button class="unknown-country" id="unknown-country"></button><p class="origin-footnote">A brand’s origin may differ from where its film was made.</p></aside>
   <div class="film-rail rail-bottom" aria-hidden="true"><i></i><span>FILM ATLAS</span><i></i><span>01A ◂</span><i></i></div>
     </section>
 <section aria-labelledby="finder-title" id="insights">
@@ -59,7 +69,7 @@
 <select aria-label="Filter by ISO" id="iso-filter"></select>
 <button aria-label="Clear format, process and ISO" id="spec-clear" type="button">Clear</button>
 </div>
-<span class="pointer-help">Hover to see packaging and names. Click a bubble to keep your selection.</span><span class="touch-help">Tap a bubble to see films. Tap again to clear.</span>
+
 </div>
 <div aria-label="Select films by process and ISO" id="plot-viewport" role="region" tabindex="0">
 <table aria-label="ISO by column and process by row. Larger bubbles show more entries." id="film-bubbles"></table>
@@ -82,7 +92,7 @@
     </section>
 <section class="collection-section" id="collection">
       <div class="film-rail rail-top"><i></i><span class="edge-title"><b>03</b> <em aria-hidden="true">▸</em> FILM COLLECTION</span><i></i><i class="edge-ticks" aria-hidden="true"></i><i></i></div>
-<div class="collection-head"><div><h2>Matching films</h2><p id="collection-summary">Explore the film catalogue.</p></div><div class="collection-controls"><label class="priced-label mark-filter"><input type="checkbox" id="marked-only"><span id="mark-total" aria-live="polite"></span></label><label class="priced-label"><input id="priced-only" type="checkbox"/> With prices</label><button class="outline-button" id="export-data">Export selection</button><label class="sort-field"><span class="sr-only">Sort films</span><select id="sort"><option value="curated">Featured</option><option value="brand">Brand A–Z</option><option value="iso">ISO, low to high</option><option value="name">Name A–Z</option></select></label></div></div>
+<div class="collection-head"><div><h2>Matching films</h2><p id="collection-summary"></p></div><div class="collection-controls"><label class="priced-label mark-filter"><input type="checkbox" id="marked-only"><span id="mark-total" aria-live="polite"></span></label><label class="priced-label"><input id="priced-only" type="checkbox"/> With prices</label><button class="outline-button" id="export-data">Export selection</button><label class="sort-field"><span class="sr-only">Sort films</span><select id="sort"><option value="curated">Featured</option><option value="brand">Brand A–Z</option><option value="iso">ISO, low to high</option><option value="name">Name A–Z</option></select></label></div></div>
 <div class="film-grid" id="film-grid"></div><div class="load-more-wrap"><button class="outline-button" id="load-more">Show more</button><p id="page-count"></p></div>
   <div class="film-rail rail-bottom" aria-hidden="true"><i></i><span>FILM ATLAS</span><i></i><span>03A ◂</span><i></i></div>
     </section>
@@ -122,7 +132,7 @@
 </div>
 </div>
 <div class="price-layout">
-<article class="scatter"><div class="legend" id="stores"></div><div class="strip-header"><b id="price-unit"></b><span>One film per column. Hover for packaging and prices.</span><div id="strip-arrows"><button aria-label="Previous films" id="price-prev">←</button><button aria-label="Next films" id="price-next">→</button></div></div>
+<article class="scatter"><div class="legend" id="stores"></div><div class="strip-header"><b id="price-unit"></b><div id="strip-arrows"><button aria-label="Previous films" id="price-prev">←</button><button aria-label="Next films" id="price-next">→</button></div></div>
 <div aria-label="Compare prices by film" id="price-chart" role="group"><div id="price-scale"></div><div id="strip-scroll"><div id="strip"></div></div></div><p id="plot-note"></p></article>
 <aside aria-live="polite" id="offers"></aside>
 </div>
@@ -131,7 +141,7 @@
 <div class="price-foot"><p class="source-note" id="price-note"></p><button class="outline-button" id="export-quotes">Export prices</button></div>
   <div class="film-rail rail-bottom" aria-hidden="true"><i></i><span>FILM ATLAS</span><i></i><span>04A ◂</span><i></i></div>
     </section>
-<footer><div><span class="footer-logo">FILM ATLAS</span><p>A guide to photographic film.</p></div><div><p>Scans by Film Packaging Archive contributors</p><p>Sheet film data from manufacturers and specialist retailers</p><p>The catalogue includes both current and discontinued films.</p><button class="text-button about-trigger">Sources and methods</button></div><span class="edition">AN INDEPENDENT FILM INDEX<br/>Buying guide · 2026</span></footer>
+<footer><div><span class="footer-logo">FILM ATLAS</span></div><div><p>Scans by Film Packaging Archive contributors</p><p>Sheet film data from manufacturers and specialist retailers</p><p>The catalogue includes both current and discontinued films.</p><button class="text-button about-trigger">Sources and methods</button></div></footer>
 </main>
 <div class="tooltip" hidden="" id="tooltip" role="tooltip"></div>
 <dialog class="film-dialog" id="film-detail"><button aria-label="Close film details" class="dialog-close">×</button><div id="film-detail-content"></div></dialog>
