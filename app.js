@@ -143,7 +143,7 @@ function render(){
   $('#result-count').textContent=en ? `${filtered.length} / ${films.length} entries` : `${filtered.length} / ${films.length} 条`;
   $('#priced-only').checked=state.priced;const labels={markedOnly:t('只看圈选','Marked only'),priced:t('有价格','With prices'),country:state.country==='UN'?t('起源地待考','Unresolved'):countries[state.country]?.name,brand:state.brand,format:state.format,process:processNames[state.process],iso:state.iso?`ISO ${isoText(state.iso)}`:'',search:state.search?`${t('搜索：','Search · ')}${state.search}`:''};
   const active=Object.entries(labels).filter(([k,v])=>state[k]&&v);
-  $('#active-filters').innerHTML=active.length?active.map(([k,v])=>`<button class="filter-chip" data-clear="${k}" aria-label="${en?'Clear '+esc(v):'清除'+esc(v)+'筛选'}">${esc(v)} <span aria-hidden="true">×</span></button>`).join(''):'<span class="muted">'+t('点击树图选择起源地，再选品牌','Choose an origin in the treemap, then a brand')+'</span>';
+  $('#active-filters').innerHTML=active.length?active.map(([k,v])=>`<button class="filter-chip" data-clear="${k}" aria-label="${en?'Clear '+esc(v):'清除'+esc(v)+'筛选'}">${esc(v)} <span aria-hidden="true">×</span></button>`).join(''):'';
   document.querySelectorAll('[data-clear]').forEach(b=>b.addEventListener('click',()=>{state[b.dataset.clear]='';if(b.dataset.clear==='search')$('#search').value='';state.limit=24;render();}));
   renderTree();renderCountries();renderBubbles();renderCollection();renderPrices();
 }
@@ -174,7 +174,6 @@ function pendingIndex(el, rows) {
   el.classList.add('brand-register');
   el.setAttribute('aria-label',t('起源地待考的品牌','Brands with unresolved origins'));
   $('#tree-title').textContent = t('起源地待考 · 品牌索引','Brands with unresolved origins');
-  $('#tree-hint').hidden = true;
   $('#tree-back').hidden = false;
   $('#tree-caption').textContent = brandsText(groups.length)+' · '+entriesText(rows.length);
   $('#tree-key').textContent = t('选择品牌，查看对应胶片','Select a brand to see its films');
@@ -218,7 +217,7 @@ function renderTree(){
     brands:d3.rollups(list,v=>v.length,f=>f.brand).sort((a,b)=>b[1]-a[1]).map(a=>a[0])
   }));
   $('#tree-title').textContent=zoom?originName(state.country)+t(' · 选择品牌',' · Choose a brand'):t('按品牌起源地选胶卷','Browse by brand origin');
-  $('#tree-back').hidden=!zoom;$('#tree-hint').hidden=zoom;
+  $('#tree-back').hidden=!zoom;
   const inferred=rows.filter(f=>f.originStatus===t('推定','Provisional')).length;
   const coverage=en?(zoom?entriesText(rows.length):rows.length+' of '+scoped.length+' mapped'):zoom?rows.length+' 条记录':'已归组 '+rows.length+' / '+scoped.length+' 条';
   $('#tree-caption').textContent=en ? coverage+(inferred?' · '+inferred+' provisional':'') : coverage+(inferred?' · 含 '+inferred+' 条推定':'');
@@ -275,6 +274,7 @@ function renderCountries(){
   $('#unknown-country').classList.toggle('active',state.country==='UN');
   $('#unknown-country').setAttribute('aria-pressed',String(state.country==='UN'));
   $('#origin-title').textContent=state.country==='UN'?t('起源地待考','Unresolved'):countries[state.country]?.name||t('起源地索引','Origin index');
+  $('#origin-subtitle').hidden=!state.country;
   $('#origin-subtitle').textContent=en ? state.country?`${entriesText(filtered.length)} · ${brandsText(new Set(filtered.map(f=>f.brand)).size)}`:'Ranked by number of entries' : state.country?`当前筛选：${filtered.length} 条 · ${new Set(filtered.map(f=>f.brand)).size} 个品牌`:'按收录条目数排序';
 }
 
@@ -562,7 +562,7 @@ function renderCollection(){
   syncMarks();
   const ordered=rankFilms(filtered);
   const page=ordered.slice(0,state.limit);
-  $('#collection-summary').textContent=en ? (specText(state)?specText(state)+' · ':'')+`${entriesText(filtered.length)} · ${brandsText(new Set(filtered.map(f=>f.brand)).size)}`+' · Tap a box to mark it or a name for details' : (specText(state)?specText(state)+' · ':'')+`${filtered.length} 个产品规格条目 · ${new Set(filtered.map(f=>f.brand)).size} 个品牌`+' · 点包装圈选，点型号查看档案';
+  $('#collection-summary').textContent=en ? (specText(state)?specText(state)+' · ':'')+`${entriesText(filtered.length)} · ${brandsText(new Set(filtered.map(f=>f.brand)).size)}` : (specText(state)?specText(state)+' · ':'')+`${filtered.length} 个产品规格条目 · ${new Set(filtered.map(f=>f.brand)).size} 个品牌`;
   const grid = $('#film-grid');
   if(!grid.style.getPropertyValue('--pencil'))grid.style.setProperty('--pencil',pencilStroke());
   const previous = new Map(Array.from(grid.querySelectorAll('[data-film]'), card =>
@@ -915,7 +915,7 @@ function renderPrices(){
     +(o.shippingCents!=null?t(' · 运至上海 CNY ',' · Shipping to Shanghai CNY ')+(o.shippingCents/100).toFixed(2):'');
   const status=o=>(isRef(o)?t('境外参考 · ','Overseas · '):'')+priceModes[o.status]+' · '+(o.period||o.checked||prices.checked);
   const unitPrice=o=>money(o.per,o.currency)+' / '+unit;
-  $('#plot-note').textContent=quote.mode==='current'?t('型号下方为代表价，优先采用本地官网，其次为 B&H 或其他本地店铺。点击型号看各店，点击圆点查来源。','The price below each film comes from the local brand store where possible, then B&H or another retailer. Select a film to compare shops or a dot to open its source.'):quote.mode==='history'?t('历史价格按当年原币展示，未作通胀调整。','Original prices in the currency of the period, without inflation adjustments.'):t('缺货记录仅供参考。','These listings were out of stock when checked.');
+  $('#plot-note').textContent=quote.mode==='current'?t('型号下方为代表价，优先采用本地官网，其次为 B&H 或其他本地店铺。','The price below each film comes from the local brand store where possible, then B&H or another retailer.'):quote.mode==='history'?t('历史价格按当年原币展示，未作通胀调整。','Original prices in the currency of the period, without inflation adjustments.'):t('缺货记录仅供参考。','These listings were out of stock when checked.');
   $('#price-unit').textContent=en ? 'Price per '+basis+' · '+market : '每'+basis+'价格 · '+market;
   const rail=$('#strip-scroll'),strip=$('#strip'),scale=$('#price-scale');
   strip.replaceChildren();scale.replaceChildren();

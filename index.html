@@ -5,8 +5,11 @@
   <meta name="description" content="探索世界各地的胶卷品牌，比较感光度、胶片规格与冲洗工艺。一个使用真实包装档案的交互式胶卷图鉴。">
   <meta name="theme-color" content="#f5efdf"><title>Film Atlas · 世界胶卷图鉴</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=archive-supplement">
-  <script src="vendor/d3.min.js" defer></script><script src="app.js?v=rolllog-20261209" defer></script>
+  <script src="vendor/d3.min.js" defer></script><script src="app.js?v=home-carousel" defer></script>
   <link rel="alternate" hreflang="zh-CN" href="./"><link rel="alternate" hreflang="en" href="en.html">
+  <link rel="stylesheet" href="home-carousel/home.css">
+  <script type="importmap">{"imports":{"three":"./home-carousel/vendor/three.module.js"}}</script>
+  <script type="module" src="home-carousel/preview.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -17,6 +20,13 @@
     </div>
   </header>
   <main>
+<section class="archive-cartridge" aria-label="胶卷包装盒轮播">
+  <div class="archive-cartridge-copy"><h2>Kodak Ektacolor Pro 400</h2></div>
+  <div class="archive-cartridge-stage">
+    <canvas tabindex="0" aria-label="胶卷包装盒轮播" aria-description="按空格播放或暂停，按左右方向键切换包装盒。"></canvas>
+    <img class="archive-cartridge-fallback" src="assets/boxes/5ab58cf962b1.jpg" alt="Kodak Ektacolor Pro 400">
+  </div>
+</section>
     <section class="intro"><svg id="backdrop" viewBox="0 0 1000 480" aria-hidden="true"></svg>
       <div class="intro-stats" aria-live="polite"><div><strong id="stat-films">—</strong><span>产品规格条目</span></div><div><strong id="stat-brands">—</strong><span>胶卷品牌</span></div><div><strong id="stat-countries">—</strong><span>品牌起源地</span></div><p><a href="#prices" id="price-shortcut">查看胶片价格</a></p></div>
     </section>
@@ -26,15 +36,15 @@
       <a class="go-spec" href="#insights">选画幅、工艺和 ISO</a>
       <button id="reset" class="reset-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 0 5M4 4v6h6"/></svg>重置</button>
     </section>
-    <div class="selection-line"><div id="active-filters" class="active-filters"><span class="muted">点击树图选择起源地，再选品牌</span></div><span id="result-count" aria-live="polite">正在整理档案…</span></div>
+    <div class="selection-line"><div id="active-filters" class="active-filters"></div><span id="result-count" aria-live="polite">正在整理档案…</span></div>
     <section id="world" class="world-section">
       <div class="film-rail rail-top"><i></i><span class="edge-title"><b>01</b> <em aria-hidden="true">▸</em> BRAND ORIGINS</span><i></i><i class="edge-ticks" aria-hidden="true"></i><i></i></div>
       <div class="map-panel">
-        <div class="section-top"><div><h2 id="tree-title">从哪里开始选胶卷？</h2></div><button id="tree-back" class="outline-button" hidden>返回总览</button><span id="tree-hint">选择起源地，展开品牌</span></div>
+        <div class="section-top"><div><h2 id="tree-title">从哪里开始选胶卷？</h2></div><button id="tree-back" class="outline-button" hidden>返回总览</button></div>
         <div id="tree" role="group" aria-label="按起源地和品牌分组的矩形树图"></div>
         <div class="map-footer"><span id="tree-key">矩形面积代表收录条目数</span><span id="tree-caption">按品牌历史起源地分组</span></div>
       </div>
-      <aside class="origin-panel"><div class="origin-heading"><p class="eyebrow">INDEX</p><h3 id="origin-title">起源地索引</h3><p id="origin-subtitle">查看收录品牌的历史起源地</p></div><div id="country-list"></div><button id="unknown-country" class="unknown-country"></button><p class="origin-footnote">品牌的历史起源地与胶卷的生产地可能不同。</p></aside>
+      <aside class="origin-panel"><div class="origin-heading"><h3 id="origin-title">起源地索引</h3><p id="origin-subtitle" hidden></p></div><div id="country-list"></div><button id="unknown-country" class="unknown-country"></button><p class="origin-footnote">品牌的历史起源地与胶卷的生产地可能不同。</p></aside>
       <div class="film-rail rail-bottom" aria-hidden="true"><i></i><span>FILM ATLAS</span><i></i><span>01A ◂</span><i></i></div>
     </section>
     <section id="insights" aria-labelledby="finder-title">
@@ -58,7 +68,6 @@
               <select id="iso-filter" aria-label="筛选 ISO"></select>
               <button type="button" id="spec-clear" aria-label="清除画幅、工艺和 ISO">清除选择</button>
             </div>
-            <span class="pointer-help">悬停看包装和名称，点击气泡固定选择。</span><span class="touch-help">轻触气泡查看胶片，再次轻触取消。</span>
           </div>
           <div id="plot-viewport" role="region" aria-label="按冲洗工艺和 ISO 选择胶片" tabindex="0">
             <table id="film-bubbles" aria-label="胶片气泡图，横轴为 ISO，纵轴为工艺，圆越大条目越多"></table>
@@ -81,7 +90,7 @@
     </section>
     <section id="collection" class="collection-section">
       <div class="film-rail rail-top"><i></i><span class="edge-title"><b>03</b> <em aria-hidden="true">▸</em> FILM COLLECTION</span><i></i><i class="edge-ticks" aria-hidden="true"></i><i></i></div>
-      <div class="collection-head"><div><h2>查看候选胶片</h2><p id="collection-summary">每一种包装，都是一份真实的胶片档案。</p></div><div class="collection-controls"><label class="priced-label mark-filter"><input type="checkbox" id="marked-only"><span id="mark-total" aria-live="polite"></span></label><label class="priced-label"><input type="checkbox" id="priced-only"> 只看有价格</label><button id="export-data" class="outline-button">导出当前数据</button><label class="sort-field"><span class="sr-only">排序方式</span><select id="sort"><option value="curated">推荐浏览</option><option value="brand">品牌 A–Z</option><option value="iso">ISO 从低到高</option><option value="name">产品名称 A–Z</option></select></label></div></div>
+      <div class="collection-head"><div><h2>查看候选胶片</h2><p id="collection-summary"></p></div><div class="collection-controls"><label class="priced-label mark-filter"><input type="checkbox" id="marked-only"><span id="mark-total" aria-live="polite"></span></label><label class="priced-label"><input type="checkbox" id="priced-only"> 只看有价格</label><button id="export-data" class="outline-button">导出当前数据</button><label class="sort-field"><span class="sr-only">排序方式</span><select id="sort"><option value="curated">推荐浏览</option><option value="brand">品牌 A–Z</option><option value="iso">ISO 从低到高</option><option value="name">产品名称 A–Z</option></select></label></div></div>
       <div id="film-grid" class="film-grid"></div><div class="load-more-wrap"><button id="load-more" class="outline-button">继续翻阅</button><p id="page-count"></p></div>
       <div class="film-rail rail-bottom" aria-hidden="true"><i></i><span>FILM ATLAS</span><i></i><span>03A ◂</span><i></i></div>
     </section>
@@ -121,7 +130,7 @@
         </div>
       </div>
       <div class="price-layout">
-        <article class="scatter"><div class="legend" id="stores"></div><div class="strip-header"><b id="price-unit"></b><span>每列一个型号，悬停查看包装与报价。</span><div id="strip-arrows"><button id="price-prev" aria-label="上一组型号">←</button><button id="price-next" aria-label="下一组型号">→</button></div></div>
+        <article class="scatter"><div class="legend" id="stores"></div><div class="strip-header"><b id="price-unit"></b><div id="strip-arrows"><button id="price-prev" aria-label="上一组型号">←</button><button id="price-next" aria-label="下一组型号">→</button></div></div>
           <div id="price-chart" role="group" aria-label="按胶片型号比价"><div id="price-scale"></div><div id="strip-scroll"><div id="strip"></div></div></div><p id="plot-note"></p></article>
         <aside id="offers" aria-live="polite"></aside>
       </div>
@@ -130,7 +139,7 @@
       <div class="price-foot"><p class="source-note" id="price-note"></p><button class="outline-button" id="export-quotes">导出价格 CSV</button></div>
       <div class="film-rail rail-bottom" aria-hidden="true"><i></i><span>FILM ATLAS</span><i></i><span>04A ◂</span><i></i></div>
     </section>
-    <footer><div><span class="footer-logo">FILM ATLAS</span><p>让每一种胶卷，都有被看见的机会。</p></div><div><p>扫描来自 Film Packaging Archive 及贡献者</p><p>页片资料来自 Analogue Wonderland 和 Glazer’s Camera</p><p>历史与现有产品混合收录，不代表当前在售清单。</p><button class="text-button about-trigger">数据来源与整理方式</button></div><span class="edition">AN INDEPENDENT FILM INDEX<br>选购版 · 2026</span></footer>
+    <footer><div><span class="footer-logo">FILM ATLAS</span></div><div><p>扫描来自 Film Packaging Archive 及贡献者</p><p>页片资料来自 Analogue Wonderland 和 Glazer’s Camera</p><p>历史与现有产品混合收录，不代表当前在售清单。</p><button class="text-button about-trigger">数据来源与整理方式</button></div></footer>
   </main>
   <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
   <dialog id="film-detail" class="film-dialog"><button class="dialog-close" aria-label="关闭胶卷详情">×</button><div id="film-detail-content"></div></dialog>
