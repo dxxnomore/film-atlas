@@ -3,14 +3,18 @@ import { RoomEnvironment } from './vendor/RoomEnvironment.js';
 import { filmBoxes, loadFilmBoxes } from './box-model.js';
 
 const stage = document.querySelector('.archive-cartridge-stage');
-const section = stage.closest('.archive-cartridge');
 const canvas = stage.querySelector('canvas');
-const title = section.querySelector('h2');
+const canvasLabel = canvas.getAttribute('aria-label');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const interval = 3400;
 const transition = 780;
 const wrap = THREE.MathUtils.euclideanModulo;
 const count = filmBoxes.length;
+
+function describeBox(index) {
+  const { brand, name } = filmBoxes[index];
+  canvas.setAttribute('aria-label', `${canvasLabel} · ${brand} ${name}`);
+}
 
 function makeShadows(scene) {
   const surface = document.createElement('canvas');
@@ -82,8 +86,7 @@ async function start() {
     times.next = time + interval;
     inspection.index = wrap(times.to, count);
     inspection.yaw = inspection.pitch = 0;
-    const chosen = filmBoxes[inspection.index];
-    title.textContent = chosen.brand + ' ' + chosen.name;
+    describeBox(inspection.index);
     stage.dataset.selected = String(inspection.index);
   }
 
@@ -180,6 +183,7 @@ async function start() {
   });
 
   setPlaying(playing);
+  describeBox(0);
   stage.dataset.selected = '0';
   resize();
   stage.dataset.ready = 'true';
